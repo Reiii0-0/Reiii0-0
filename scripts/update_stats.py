@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch live GitHub GraphQL stats for Reiii0-0, regenerate animated assets/stats-card.svg,
+"""Fetch live public GitHub repository metrics for Reiii0-0, regenerate animated assets/stats-card.svg,
 and bump the cache-busting query string in README.md so GitHub Camo refreshes immediately."""
 
 from collections import Counter
@@ -20,13 +20,10 @@ README = ROOT / "README.md"
 QUERY = """
 query($login: String!) {
   user(login: $login) {
-    contributionsCollection {
-      contributionCalendar { totalContributions }
-      totalCommitContributions
-    }
     repositories(first: 100, ownerAffiliations: OWNER, privacy: PUBLIC) {
       totalCount
       nodes {
+        stargazerCount
         languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
           edges { size node { name } }
         }
@@ -58,24 +55,25 @@ def fetch_stats() -> dict:
     if "errors" in data:
         raise RuntimeError(f"GraphQL error: {data['errors']}")
 
-    user = data["data"]["user"]
-    contrib = user["contributionsCollection"]
-    repos = user["repositories"]
+    repos = data["data"]["user"]["repositories"]
     langs = Counter()
+    total_stars = 0
     for node in repos["nodes"]:
+        total_stars += node.get("stargazerCount", 0)
         for edge in node["languages"]["edges"]:
             langs[edge["node"]["name"]] += edge["size"]
 
     total_bytes = sum(langs.values()) or 1
     top5 = [(name, round(size * 100.0 / total_bytes, 1)) for name, size in langs.most_common(5)]
     now_utc = datetime.now(timezone.utc)
+    lang_sig = "-".join(f"{int(round(pct * 10))}" for _, pct in top5[:3])
     return {
-        "total_contributions": contrib["contributionCalendar"]["totalContributions"],
-        "commits": contrib["totalCommitContributions"],
         "public_repos": repos["totalCount"],
+        "stars": total_stars,
+        "lang_count": len(langs),
         "top_langs": top5,
         "updated": now_utc.strftime("%b %d, %Y"),
-        "cache_key": f"{contrib['contributionCalendar']['totalContributions']}-{contrib['totalCommitContributions']}-{repos['totalCount']}",
+        "cache_key": f"r{repos['totalCount']}-s{total_stars}-{lang_sig}",
     }
 
 
@@ -115,7 +113,7 @@ def render_svg(stats: dict) -> str:
             f'  <text x="{px}" y="{cy + 4}" fill="#d5e4f8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12">{pct:.1f}%</text>'
         )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 206" width="100%" role="img" aria-label="Verified GitHub activity and public language breakdown for {USERNAME}">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 206" width="100%" role="img" aria-label="Public repository archive and language breakdown for {USERNAME}">
   <defs>
     <linearGradient id="denimBg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#3c578a" />
@@ -160,15 +158,15 @@ def render_svg(stats: dict) -> str:
 
   <circle cx="40" cy="38" r="3.2" fill="#9ec0f0" class="live-ring" />
   <circle cx="40" cy="38" r="3" fill="#e9f2ff" />
-  <text x="52" y="42" fill="#d5e4f8" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" letter-spacing="1.4">GITHUB ACTIVITY · LAST 12 MONTHS</text>
+  <text x="52" y="42" fill="#d5e4f8" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" letter-spacing="1.4">PUBLIC ARCHIVE · {USERNAME.upper()}</text>
 
-  <text x="36" y="102" fill="#fbf7ea" font-family="Georgia, 'Times New Roman', serif" font-size="48" font-weight="400">{stats['total_contributions']}</text>
-  <text x="128" y="84" fill="#d5e4f8" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13">contributions</text>
-  <text x="128" y="102" fill="#b7cde9" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12">{stats['commits']} commits · {stats['public_repos']} public repos</text>
+  <text x="36" y="102" fill="#fbf7ea" font-family="Georgia, 'Times New Roman', serif" font-size="48" font-weight="400">{stats['public_repos']}</text>
+  <text x="102" y="84" fill="#d5e4f8" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13">public repositories</text>
+  <text x="102" y="102" fill="#b7cde9" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12">{stats['lang_count']} languages · {stats['stars']} stars</text>
 
   <line x1="36" y1="126" x2="404" y2="126" stroke="#fbf7ea" stroke-opacity="0.18" stroke-width="1" />
-  <text x="36" y="150" fill="#d5e4f8" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" letter-spacing="1">PORTFOLIO ARCHIVE</text>
-  <text x="36" y="170" fill="#fbf7ea" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12.5">arrete.me · projects · field notes</text>
+  <text x="36" y="150" fill="#d5e4f8" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" letter-spacing="1">PORTFOLIO &amp; FIELD NOTES</text>
+  <text x="36" y="170" fill="#fbf7ea" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12.5">arrete.me · projects · writing</text>
 
   <text x="468" y="42" fill="#d5e4f8" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" letter-spacing="1.4">PUBLIC REPOSITORY LANGUAGES</text>
   <text x="468" y="68" fill="#fbf7ea" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="20">{headline_langs}</text>
@@ -202,4 +200,4 @@ if __name__ == "__main__":
     stats = fetch_stats()
     OUT.write_text(render_svg(stats), encoding="utf-8")
     bump_readme_cache(stats["cache_key"])
-    print(f"Updated {OUT} ({stats['total_contributions']} contributions, {stats['commits']} commits, {stats['public_repos']} public repos)")
+    print(f"Updated {OUT} ({stats['public_repos']} public repos, {stats['lang_count']} languages, {stats['stars']} stars)")
