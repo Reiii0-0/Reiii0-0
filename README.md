@@ -97,15 +97,5 @@ Most systems break quietly before anyone sees an error. I build data pipelines, 
 ### GitHub Activity
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=Reiii0-0&show_icons=true&hide_border=false&bg_color=1b2842&title_color=fbf7ea&text_color=d5e4f8&icon_color=9ec0f0&border_color=4a68a0" />
-    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api?username=Reiii0-0&show_icons=true&hide_border=false&bg_color=f9f5e8&title_color=1d3a63&text_color=294e84&icon_color=4a68a0&border_color=4a68a0" />
-    <img height="165" src="https://github-readme-stats.vercel.app/api?username=Reiii0-0&show_icons=true&hide_border=false&bg_color=f9f5e8&title_color=1d3a63&text_color=294e84&icon_color=4a68a0&border_color=4a68a0" alt="Rei GitHub stats" />
-  </picture>
-  &nbsp;
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=Reiii0-0&layout=compact&hide_border=false&bg_color=1b2842&title_color=fbf7ea&text_color=d5e4f8&border_color=4a68a0" />
-    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=Reiii0-0&layout=compact&hide_border=false&bg_color=f9f5e8&title_color=1d3a63&text_color=294e84&border_color=4a68a0" />
-    <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Reiii0-0&layout=compact&hide_border=false&bg_color=f9f5e8&title_color=1d3a63&text_color=294e84&border_color=4a68a0" alt="Rei top languages" />
-  </picture>
+  <img src="./assets/stats-card.svg" alt="Verified GitHub activity: 451 contributions in the last 12 months, 283 commits, 10 public repos, led by Jupyter Notebook, Python, and TypeScript" width="100%" />
 </p>
