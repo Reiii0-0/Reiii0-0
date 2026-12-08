@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Fetch live GitHub GraphQL stats for Reiii0-0 and regenerate animated assets/stats-card.svg."""
+"""Fetch live GitHub GraphQL stats for Reiii0-0, regenerate animated assets/stats-card.svg,
+and bump the cache-busting query string in README.md so GitHub Camo refreshes immediately."""
 
 from collections import Counter
 from datetime import datetime, timezone
@@ -7,11 +8,14 @@ import html
 import json
 import os
 from pathlib import Path
+import re
 import urllib.request
 
 USERNAME = os.environ.get("GH_USERNAME", "Reiii0-0")
 TOKEN = os.environ.get("STATS_TOKEN") or os.environ.get("GITHUB_TOKEN", "")
-OUT = Path(__file__).resolve().parent.parent / "assets" / "stats-card.svg"
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "assets" / "stats-card.svg"
+README = ROOT / "README.md"
 
 QUERY = """
 query($login: String!) {
@@ -64,12 +68,14 @@ def fetch_stats() -> dict:
 
     total_bytes = sum(langs.values()) or 1
     top5 = [(name, round(size * 100.0 / total_bytes, 1)) for name, size in langs.most_common(5)]
+    now_utc = datetime.now(timezone.utc)
     return {
         "total_contributions": contrib["contributionCalendar"]["totalContributions"],
         "commits": contrib["totalCommitContributions"],
         "public_repos": repos["totalCount"],
         "top_langs": top5,
-        "updated": datetime.now(timezone.utc).strftime("%b %Y"),
+        "updated": now_utc.strftime("%b %d, %Y"),
+        "cache_key": f"{contrib['contributionCalendar']['totalContributions']}-{contrib['totalCommitContributions']}-{repos['totalCount']}",
     }
 
 
@@ -174,12 +180,26 @@ def render_svg(stats: dict) -> str:
 
 {chr(10).join(legend_svg)}
 
-  <text x="856" y="182" text-anchor="end" fill="#b7cde9" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5">Auto-updated · {stats['updated']} · {USERNAME}</text>
+  <text x="856" y="182" text-anchor="end" fill="#b7cde9" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5">Synced {stats['updated']} · {USERNAME}</text>
 </svg>
 """
+
+
+def bump_readme_cache(cache_key: str) -> None:
+    if not README.exists():
+        return
+    txt = README.read_text(encoding="utf-8")
+    updated = re.sub(
+        r'(\./assets/stats-card\.svg)(?:\?v=[^"\')\s]+)?',
+        rf'\1?v={cache_key}',
+        txt,
+    )
+    if updated != txt:
+        README.write_text(updated, encoding="utf-8")
 
 
 if __name__ == "__main__":
     stats = fetch_stats()
     OUT.write_text(render_svg(stats), encoding="utf-8")
-    print(f"Updated {OUT} ({stats['total_contributions']} contributions, {stats['public_repos']} public repos)")
+    bump_readme_cache(stats["cache_key"])
+    print(f"Updated {OUT} ({stats['total_contributions']} contributions, {stats['commits']} commits, {stats['public_repos']} public repos)")

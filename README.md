@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://arrete.me">
-    <img src="./assets/hero.svg?v=2" alt="One record at a time — Rei, Surabaya, ITS, arrete.me" width="100%" />
+    <img src="./assets/hero.svg?v=3" alt="One record at a time — Rei, Surabaya, ITS, arrete.me" width="100%" />
   </a>
 </p>
 
@@ -30,5 +30,5 @@
 </p>
 
 <p align="center">
-  <img src="./assets/stats-card.svg?v=2" alt="Auto-updated GitHub activity and public language breakdown for Reiii0-0" width="100%" />
+  <img src="./assets/stats-card.svg?v=454-286-10" alt="Auto-updated GitHub activity and public language breakdown for Reiii0-0" width="100%" />
 </p>
