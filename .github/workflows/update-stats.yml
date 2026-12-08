@@ -1,0 +1,33 @@
+name: Update GitHub Activity Card
+
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-stats:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout profile repository
+        uses: actions/checkout@v4
+
+      - name: Regenerate stats-card.svg from GitHub GraphQL
+        env:
+          GH_USERNAME: Reiii0-0
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          STATS_TOKEN: ${{ secrets.STATS_TOKEN }}
+        run: python3 scripts/update_stats.py
+
+      - name: Commit updated SVG if changed
+        run: |
+          if [ -n "$(git status --porcelain assets/stats-card.svg)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add assets/stats-card.svg
+            git commit -m "chore: refresh GitHub activity card"
+            git push
+          fi

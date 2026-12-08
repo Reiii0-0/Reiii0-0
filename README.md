@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://arrete.me">
-    <img src="./assets/banner.webp" alt="One record at a time — Farikh Muhammad Fauzan (Rei), Surabaya, ITS Informatics, arrete.me" width="100%" />
+    <img src="./assets/banner.webp" alt="One record at a time — Rei, Surabaya, ITS Informatics, arrete.me" width="100%" />
   </a>
 </p>
 
@@ -8,17 +8,11 @@
   <a href="https://arrete.me">
     <img src="https://img.shields.io/badge/Portfolio-arrete.me-4a68a0?style=flat-square&labelColor=1d3a63" alt="Portfolio arrete.me" />
   </a>
+  <a href="https://arrete.me/projects/">
+    <img src="https://img.shields.io/badge/Projects-Case_Studies-4a68a0?style=flat-square&labelColor=1d3a63" alt="Projects" />
+  </a>
   <a href="https://arrete.me/writing/">
-    <img src="https://img.shields.io/badge/Writing-Field_Notes-4a68a0?style=flat-square&labelColor=1d3a63" alt="Field Notes" />
-  </a>
-  <a href="https://arrete.me/Farikh_Fauzan_Resume.pdf">
-    <img src="https://img.shields.io/badge/Resume-PDF-9b3a2b?style=flat-square&labelColor=1d3a63" alt="Resume PDF" />
-  </a>
-  <a href="https://www.linkedin.com/in/farikhmuhammadfauzan/">
-    <img src="https://img.shields.io/badge/LinkedIn-farikhmuhammadfauzan-4a68a0?style=flat-square&labelColor=1d3a63" alt="LinkedIn" />
-  </a>
-  <a href="mailto:farikh0mf@gmail.com">
-    <img src="https://img.shields.io/badge/Email-farikh0mf%40gmail.com-4a68a0?style=flat-square&labelColor=1d3a63" alt="Email" />
+    <img src="https://img.shields.io/badge/Writing-Field_Notes-9b3a2b?style=flat-square&labelColor=1d3a63" alt="Field Notes" />
   </a>
 </p>
 
@@ -26,13 +20,13 @@
 
 ### About
 
-I am **Farikh Muhammad Fauzan** (**Rei**), an Informatics Engineering undergraduate at **Institut Teknologi Sepuluh Nopember (ITS)** in Surabaya (GPA 3.52 / 4.00, Major 3.53 / 4.00).
+I am **Rei**, an Informatics Engineering undergraduate at **Institut Teknologi Sepuluh Nopember (ITS)** in Surabaya (GPA 3.52 / 4.00, Major 3.53 / 4.00).
 
 Most systems break quietly before anyone sees an error. I build data pipelines, credit-risk models, quantitative research tools, and transactional ledgers that verify inputs at the boundary and report honest holdout numbers beside gains.
 
 - **Current research:** Undergraduate Research Assistant at ITS working on PyTorch multi-task knowledge distillation and Pareto multi-objective optimization (lifted 5-seed CompactCNN exact-match accuracy from `55.98%` to `58.17%` across `894` automated checks).
 - **Community & leadership:** Volunteer web developer for 13 school platforms across Kediri, and Head Treasurer managing budgets across 13 divisions at the ITS Foreign Language Society.
-- **Full interactive archive:** Explore live browser labs, essays, and CV at **[arrete.me](https://arrete.me)**.
+- **Full interactive archive:** Explore live browser labs, essays, and portfolio at **[arrete.me](https://arrete.me)**.
 
 <p align="center"><img src="./assets/divider.svg" alt="" width="100%" /></p>
 
@@ -97,5 +91,5 @@ Most systems break quietly before anyone sees an error. I build data pipelines, 
 ### GitHub Activity
 
 <p align="center">
-  <img src="./assets/stats-card.svg" alt="Verified GitHub activity: 451 contributions in the last 12 months, 283 commits, 10 public repos, led by Jupyter Notebook, Python, and TypeScript" width="100%" />
+  <img src="./assets/stats-card.svg" alt="Verified GitHub activity for Reiii0-0" width="100%" />
 </p>

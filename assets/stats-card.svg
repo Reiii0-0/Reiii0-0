@@ -9,59 +9,45 @@
     </clipPath>
   </defs>
 
-  <!-- Outer Archival Denim Card -->
   <rect x="1" y="1" width="898" height="204" rx="8" fill="url(#denimBg)" stroke="#7c98c9" stroke-opacity="0.45" stroke-width="1" />
   <rect x="11" y="11" width="878" height="184" rx="4" fill="none" stroke="#fbf7ea" stroke-opacity="0.2" stroke-width="1" stroke-dasharray="6 6" />
-
-  <!-- Vertical Center Hairline -->
   <line x1="436" y1="26" x2="436" y2="180" stroke="#fbf7ea" stroke-opacity="0.22" stroke-width="1" />
 
-  <!-- Left Panel: GitHub Activity Ledger -->
   <text x="36" y="42" fill="#d5e4f8" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" letter-spacing="1.4">GITHUB ACTIVITY · LAST 12 MONTHS</text>
-
   <text x="36" y="102" fill="#fbf7ea" font-family="Georgia, 'Times New Roman', serif" font-size="48" font-weight="400">451</text>
   <text x="128" y="84" fill="#d5e4f8" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13">contributions</text>
   <text x="128" y="102" fill="#b7cde9" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12">283 commits · 10 public repos</text>
 
   <line x1="36" y1="126" x2="404" y2="126" stroke="#fbf7ea" stroke-opacity="0.18" stroke-width="1" />
-
   <text x="36" y="150" fill="#d5e4f8" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" letter-spacing="1">VERIFIED ARCHIVE</text>
   <text x="36" y="170" fill="#fbf7ea" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12.5">5 featured repos · 4 essays · arrete.me</text>
 
-  <!-- Right Panel: Public Language Composition -->
   <text x="468" y="42" fill="#d5e4f8" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" letter-spacing="1.4">PUBLIC REPOSITORY LANGUAGES</text>
-  <text x="468" y="68" fill="#fbf7ea" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="20">Notebooks, Python &amp; TypeScript</text>
+  <text x="468" y="68" fill="#fbf7ea" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="20">Jupyter Notebook, Python &amp; TypeScript</text>
 
-  <!-- Stacked Proportion Bar (width 388: 74.4%=289, 12.4%=48, 7.7%=30, 2.4%=9, 3.1%=12) -->
   <g clip-path="url(#barClip)">
-    <rect x="468" y="88" width="289" height="10" fill="#fbf7ea" />
-    <rect x="757" y="88" width="48" height="10" fill="#9ec0f0" />
-    <rect x="805" y="88" width="30" height="10" fill="#d97b68" />
-    <rect x="835" y="88" width="9" height="10" fill="#b7cde9" />
-    <rect x="844" y="88" width="12" height="10" fill="#6d8bc0" />
+    <rect x="468" y="88" width="287" height="10" fill="#fbf7ea" />
+    <rect x="755" y="88" width="48" height="10" fill="#9ec0f0" />
+    <rect x="803" y="88" width="31" height="10" fill="#d97b68" />
+    <rect x="834" y="88" width="9" height="10" fill="#b7cde9" />
+    <rect x="843" y="88" width="13" height="10" fill="#6d8bc0" />
   </g>
 
-  <!-- Legend Row 1 -->
   <circle cx="474" cy="126" r="4.5" fill="#fbf7ea" />
   <text x="486" y="130" fill="#fbf7ea" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12.5">Jupyter Notebook</text>
-  <text x="606" y="130" fill="#d5e4f8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12">74.4%</text>
-
+  <text x="606" y="130" fill="#d5e4f8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12">74.0%</text>
   <circle cx="678" cy="126" r="4.5" fill="#9ec0f0" />
   <text x="690" y="130" fill="#fbf7ea" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12.5">Python</text>
-  <text x="748" y="130" fill="#d5e4f8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12">12.4%</text>
-
-  <!-- Legend Row 2 -->
+  <text x="748" y="130" fill="#d5e4f8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12">12.3%</text>
   <circle cx="474" cy="154" r="4.5" fill="#d97b68" />
   <text x="486" y="158" fill="#fbf7ea" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12.5">TypeScript</text>
-  <text x="562" y="158" fill="#d5e4f8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12">7.7%</text>
-
+  <text x="562" y="158" fill="#d5e4f8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12">8.1%</text>
   <circle cx="618" cy="154" r="4.5" fill="#b7cde9" />
   <text x="630" y="158" fill="#fbf7ea" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12.5">TeX</text>
   <text x="664" y="158" fill="#d5e4f8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12">2.4%</text>
-
   <circle cx="718" cy="154" r="4.5" fill="#6d8bc0" />
   <text x="730" y="158" fill="#fbf7ea" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12.5">JavaScript</text>
   <text x="804" y="158" fill="#d5e4f8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12">1.2%</text>
 
-  <text x="856" y="182" text-anchor="end" fill="#b7cde9" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5">Snapshot · Dec 2026 · Reiii0-0</text>
+  <text x="856" y="182" text-anchor="end" fill="#b7cde9" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5">Auto-updated · Dec 2026 · Reiii0-0</text>
 </svg>
