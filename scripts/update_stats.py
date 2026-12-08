@@ -113,6 +113,11 @@ def render_svg(stats: dict) -> str:
             f'  <text x="{px}" y="{cy + 4}" fill="#d5e4f8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12">{pct:.1f}%</text>'
         )
 
+    sub_meta = (
+        f"{stats['lang_count']} languages · {stats['stars']} stars"
+        if stats["stars"] > 0
+        else f"{stats['lang_count']} languages · 5 featured"
+    )
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 206" width="100%" role="img" aria-label="Public repository archive and language breakdown for {USERNAME}">
   <defs>
     <linearGradient id="denimBg" x1="0" y1="0" x2="1" y2="1">
@@ -162,7 +167,7 @@ def render_svg(stats: dict) -> str:
 
   <text x="36" y="102" fill="#fbf7ea" font-family="Georgia, 'Times New Roman', serif" font-size="48" font-weight="400">{stats['public_repos']}</text>
   <text x="102" y="84" fill="#d5e4f8" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13">public repositories</text>
-  <text x="102" y="102" fill="#b7cde9" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12">{stats['lang_count']} languages · {stats['stars']} stars</text>
+  <text x="102" y="102" fill="#b7cde9" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12">{sub_meta}</text>
 
   <line x1="36" y1="126" x2="404" y2="126" stroke="#fbf7ea" stroke-opacity="0.18" stroke-width="1" />
   <text x="36" y="150" fill="#d5e4f8" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" letter-spacing="1">PORTFOLIO &amp; FIELD NOTES</text>
