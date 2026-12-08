@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch live GitHub GraphQL stats for Reiii0-0 and regenerate assets/stats-card.svg."""
+"""Fetch live GitHub GraphQL stats for Reiii0-0 and regenerate animated assets/stats-card.svg."""
 
 from collections import Counter
 from datetime import datetime, timezone
@@ -86,13 +86,11 @@ def render_svg(stats: dict) -> str:
         rects.append(f'    <rect x="{cursor}" y="88" width="{seg_w}" height="10" fill="{COLORS[idx % len(COLORS)]}" />')
         cursor += seg_w
 
-    top_names = ", ".join(name for name, _ in langs[:3])
     if len(langs) >= 3:
-        headline_langs = f"{langs[0][0]}, {langs[1][0]} &amp; {langs[2][0]}"
+        headline_langs = f"{html.escape(langs[0][0])}, {html.escape(langs[1][0])} &amp; {html.escape(langs[2][0])}"
     else:
-        headline_langs = html.escape(top_names or "Code")
+        headline_langs = html.escape(", ".join(n for n, _ in langs) or "Code")
 
-    # Legend positions (2 columns on row 1, 3 compact items on row 2)
     legend_coords = [
         (474, 126, 486, 606),
         (678, 126, 690, 748),
@@ -111,35 +109,67 @@ def render_svg(stats: dict) -> str:
             f'  <text x="{px}" y="{cy + 4}" fill="#d5e4f8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12">{pct:.1f}%</text>'
         )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="900" height="206" viewBox="0 0 900 206" role="img" aria-label="Verified GitHub activity and public language breakdown for {USERNAME}">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 206" width="100%" role="img" aria-label="Verified GitHub activity and public language breakdown for {USERNAME}">
   <defs>
     <linearGradient id="denimBg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#3c578a" />
       <stop offset="100%" stop-color="#2c4470" />
+    </linearGradient>
+    <linearGradient id="barSheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
     </linearGradient>
     <clipPath id="barClip">
       <rect x="{bar_x}" y="88" width="{bar_w}" height="10" rx="5" />
     </clipPath>
   </defs>
 
+  <style>
+    .live-ring {{
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: livePulse 2.8s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+    }}
+    .sheen {{
+      animation: sheenSweep 6.5s ease-in-out infinite;
+    }}
+    @keyframes livePulse {{
+      0% {{ transform: scale(1); opacity: 0.6; }}
+      70% {{ transform: scale(2.3); opacity: 0; }}
+      100% {{ transform: scale(2.3); opacity: 0; }}
+    }}
+    @keyframes sheenSweep {{
+      0%, 20% {{ transform: translateX(-140px); }}
+      80%, 100% {{ transform: translateX(460px); }}
+    }}
+    @media (prefers-reduced-motion: reduce) {{
+      .live-ring, .sheen {{ animation: none !important; }}
+    }}
+  </style>
+
   <rect x="1" y="1" width="898" height="204" rx="8" fill="url(#denimBg)" stroke="#7c98c9" stroke-opacity="0.45" stroke-width="1" />
   <rect x="11" y="11" width="878" height="184" rx="4" fill="none" stroke="#fbf7ea" stroke-opacity="0.2" stroke-width="1" stroke-dasharray="6 6" />
   <line x1="436" y1="26" x2="436" y2="180" stroke="#fbf7ea" stroke-opacity="0.22" stroke-width="1" />
 
-  <text x="36" y="42" fill="#d5e4f8" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" letter-spacing="1.4">GITHUB ACTIVITY · LAST 12 MONTHS</text>
+  <circle cx="40" cy="38" r="3.2" fill="#9ec0f0" class="live-ring" />
+  <circle cx="40" cy="38" r="3" fill="#e9f2ff" />
+  <text x="52" y="42" fill="#d5e4f8" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" letter-spacing="1.4">GITHUB ACTIVITY · LAST 12 MONTHS</text>
+
   <text x="36" y="102" fill="#fbf7ea" font-family="Georgia, 'Times New Roman', serif" font-size="48" font-weight="400">{stats['total_contributions']}</text>
   <text x="128" y="84" fill="#d5e4f8" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13">contributions</text>
   <text x="128" y="102" fill="#b7cde9" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12">{stats['commits']} commits · {stats['public_repos']} public repos</text>
 
   <line x1="36" y1="126" x2="404" y2="126" stroke="#fbf7ea" stroke-opacity="0.18" stroke-width="1" />
-  <text x="36" y="150" fill="#d5e4f8" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" letter-spacing="1">VERIFIED ARCHIVE</text>
-  <text x="36" y="170" fill="#fbf7ea" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12.5">5 featured repos · 4 essays · arrete.me</text>
+  <text x="36" y="150" fill="#d5e4f8" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" letter-spacing="1">PORTFOLIO ARCHIVE</text>
+  <text x="36" y="170" fill="#fbf7ea" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12.5">arrete.me · projects · field notes</text>
 
   <text x="468" y="42" fill="#d5e4f8" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" letter-spacing="1.4">PUBLIC REPOSITORY LANGUAGES</text>
   <text x="468" y="68" fill="#fbf7ea" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="20">{headline_langs}</text>
 
   <g clip-path="url(#barClip)">
 {chr(10).join(rects)}
+    <rect x="{bar_x}" y="88" width="90" height="10" fill="url(#barSheen)" class="sheen" />
   </g>
 
 {chr(10).join(legend_svg)}

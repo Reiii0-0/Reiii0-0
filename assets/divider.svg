@@ -1,7 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="24" viewBox="0 0 900 24" role="img" aria-label="Archival section divider">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 24" width="100%" role="img" aria-label="Archival section divider">
+  <style>
+    .center-dot {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: dotBreathe 3.4s ease-in-out infinite;
+    }
+    @keyframes dotBreathe {
+      0%, 100% { transform: scale(1); opacity: 0.78; }
+      50% { transform: scale(1.32); opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .center-dot { animation: none !important; }
+    }
+  </style>
   <line x1="0" y1="12" x2="412" y2="12" stroke="#4a68a0" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="6 6" />
   <circle cx="436" cy="12" r="2.2" fill="#4a68a0" />
-  <circle cx="450" cy="12" r="2.6" fill="#9b3a2b" />
+  <circle cx="450" cy="12" r="2.8" fill="#9b3a2b" class="center-dot" />
   <circle cx="464" cy="12" r="2.2" fill="#4a68a0" />
   <line x1="488" y1="12" x2="900" y2="12" stroke="#4a68a0" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="6 6" />
 </svg>
