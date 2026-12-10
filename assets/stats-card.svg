@@ -1,85 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 206" width="100%" role="img" aria-label="Public repository archive and language breakdown for Reiii0-0">
-  <defs>
-    <linearGradient id="denimBg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#3c578a" />
-      <stop offset="100%" stop-color="#2c4470" />
-    </linearGradient>
-    <linearGradient id="barSheen" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
-      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.34" />
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
-    </linearGradient>
-    <clipPath id="barClip">
-      <rect x="468" y="88" width="388" height="10" rx="5" />
-    </clipPath>
-  </defs>
-
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 378" width="640" height="378" role="img" aria-labelledby="title description">
+  <title id="title">The public archive</title>
+  <desc id="description">147 indexed public commits, 10 public repositories, 0 stars received, 12 languages. Jupyter Notebook 74.1%, Python 12.4%, TypeScript 8.0%, TeX 2.4%, Other languages 3.1%</desc>
   <style>
-    .live-ring {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: livePulse 2.8s cubic-bezier(0.23, 1, 0.32, 1) infinite;
-    }
-    .sheen {
-      animation: sheenSweep 6.5s ease-in-out infinite;
-    }
-    @keyframes livePulse {
-      0% { transform: scale(1); opacity: 0.6; }
-      70% { transform: scale(2.3); opacity: 0; }
-      100% { transform: scale(2.3); opacity: 0; }
-    }
-    @keyframes sheenSweep {
-      0%, 20% { transform: translateX(-140px); }
-      80%, 100% { transform: translateX(460px); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .live-ring, .sheen { animation: none !important; }
+    .heading { font: 38px Georgia, serif; letter-spacing: -.7px; fill: #fbf7ea }
+    .commits { font: 700 25px Georgia, serif; fill: #9b3a2b }
+    .stats { font: 20px system-ui, sans-serif; fill: #1d3a63 }
+    .label { font: 700 17px ui-monospace, monospace; letter-spacing: .35px; fill: #1d3a63 }
+    .language { font: 20px system-ui, sans-serif; fill: #1d3a63 }
+    .number { font: 19px ui-monospace, monospace; fill: #1d3a63 }
+    @media (prefers-reduced-motion: no-preference) {
+      .slip {
+        transform-box: fill-box;
+        transform-origin: left center;
+        animation: file-slip 860ms cubic-bezier(.23, 1, .32, 1) backwards;
+      }
+      .commits {
+        animation: ink-stamp 420ms cubic-bezier(.23, 1, .32, 1) both;
+      }
+      @keyframes ink-stamp {
+        from { opacity: .65; transform: translateY(-4px) }
+        to { opacity: 1; transform: translateY(0) }
+      }
+      @keyframes file-slip {
+        from { transform: scaleX(.72); opacity: .55 }
+        to { transform: scaleX(1); opacity: 1 }
+      }
     }
   </style>
-
-  <rect x="1" y="1" width="898" height="204" rx="8" fill="url(#denimBg)" stroke="#7c98c9" stroke-opacity="0.45" stroke-width="1" />
-  <rect x="11" y="11" width="878" height="184" rx="4" fill="none" stroke="#fbf7ea" stroke-opacity="0.2" stroke-width="1" stroke-dasharray="6 6" />
-  <line x1="436" y1="26" x2="436" y2="180" stroke="#fbf7ea" stroke-opacity="0.22" stroke-width="1" />
-
-  <circle cx="40" cy="38" r="3.2" fill="#9ec0f0" class="live-ring" />
-  <circle cx="40" cy="38" r="3" fill="#e9f2ff" />
-  <text x="52" y="42" fill="#d5e4f8" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" letter-spacing="1.4">PUBLIC ARCHIVE · REIII0-0</text>
-
-  <text x="36" y="102" fill="#fbf7ea" font-family="Georgia, 'Times New Roman', serif" font-size="48" font-weight="400">10</text>
-  <text x="102" y="84" fill="#d5e4f8" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13">public repositories</text>
-  <text x="102" y="102" fill="#b7cde9" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12">12 languages · 5 featured</text>
-
-  <line x1="36" y1="126" x2="404" y2="126" stroke="#fbf7ea" stroke-opacity="0.18" stroke-width="1" />
-  <text x="36" y="150" fill="#d5e4f8" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" letter-spacing="1">PORTFOLIO &amp; FIELD NOTES</text>
-  <text x="36" y="170" fill="#fbf7ea" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12.5">arrete.me · projects · writing</text>
-
-  <text x="468" y="42" fill="#d5e4f8" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" letter-spacing="1.4">PUBLIC REPOSITORY LANGUAGES</text>
-  <text x="468" y="68" fill="#fbf7ea" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="20">Jupyter Notebook, Python &amp; TypeScript</text>
-
-  <g clip-path="url(#barClip)">
-    <rect x="468" y="88" width="287" height="10" fill="#fbf7ea" />
-    <rect x="755" y="88" width="48" height="10" fill="#9ec0f0" />
-    <rect x="803" y="88" width="31" height="10" fill="#d97b68" />
-    <rect x="834" y="88" width="9" height="10" fill="#b7cde9" />
-    <rect x="843" y="88" width="13" height="10" fill="#6d8bc0" />
-    <rect x="468" y="88" width="90" height="10" fill="url(#barSheen)" class="sheen" />
-  </g>
-
-  <circle cx="474" cy="126" r="4.5" fill="#fbf7ea" />
-  <text x="486" y="130" fill="#fbf7ea" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12.5">Jupyter Notebook</text>
-  <text x="606" y="130" fill="#d5e4f8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12">74.0%</text>
-  <circle cx="678" cy="126" r="4.5" fill="#9ec0f0" />
-  <text x="690" y="130" fill="#fbf7ea" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12.5">Python</text>
-  <text x="748" y="130" fill="#d5e4f8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12">12.4%</text>
-  <circle cx="474" cy="154" r="4.5" fill="#d97b68" />
-  <text x="486" y="158" fill="#fbf7ea" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12.5">TypeScript</text>
-  <text x="562" y="158" fill="#d5e4f8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12">8.1%</text>
-  <circle cx="618" cy="154" r="4.5" fill="#b7cde9" />
-  <text x="630" y="158" fill="#fbf7ea" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12.5">TeX</text>
-  <text x="664" y="158" fill="#d5e4f8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12">2.4%</text>
-  <circle cx="718" cy="154" r="4.5" fill="#6d8bc0" />
-  <text x="730" y="158" fill="#fbf7ea" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12.5">JavaScript</text>
-  <text x="804" y="158" fill="#d5e4f8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12">1.2%</text>
-
-  <text x="856" y="182" text-anchor="end" fill="#b7cde9" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5">Synced Dec 10, 2026 · Reiii0-0</text>
+  <rect x=".5" y=".5" width="639" height="377" rx="14" fill="#3d588c" stroke="#3d588c"/>
+  <path d="M 21 18 V 360" stroke="#d5e4f8" stroke-width="1.5" stroke-dasharray="3 5" opacity=".68"/>
+  <path d="M 32 79 H 595 L 620 104 V 361 H 32 Z" fill="#f9f5e8"/>
+  <path d="M 595 79 V 104 H 620 Z" fill="#e3d9bd"/>
+  <path d="M 32 79 H 595" stroke="#d5e4f8"/>
+  <text x="48" y="54" class="heading">The public archive</text>
+  <text x="52" y="118" class="commits">147 public commits</text>
+  <text x="52" y="147" class="stats">10 repos · 0 stars received · 12 languages</text>
+  <line x1="52" y1="162" x2="588" y2="162" stroke="#b9ad90"/>
+  <text x="52" y="184" class="label">LANGUAGE SHARE BY BYTES</text>
+    <text x="52" y="216" class="language">Jupyter Notebook</text>
+    <rect x="253" y="204" width="242" height="9" rx="2" fill="#e1dac6"/>
+    <rect x="253" y="204" width="179.311" height="9" rx="2" fill="#3d588c" class="slip" style="animation-delay:0ms"/>
+    <text x="588" y="216" text-anchor="end" class="number">74.1%</text>
+    <text x="52" y="248" class="language">Python</text>
+    <rect x="253" y="236" width="242" height="9" rx="2" fill="#e1dac6"/>
+    <rect x="253" y="236" width="30.022" height="9" rx="2" fill="#4a68a0" class="slip" style="animation-delay:60ms"/>
+    <text x="588" y="248" text-anchor="end" class="number">12.4%</text>
+    <text x="52" y="280" class="language">TypeScript</text>
+    <rect x="253" y="268" width="242" height="9" rx="2" fill="#e1dac6"/>
+    <rect x="253" y="268" width="19.321" height="9" rx="2" fill="#294e84" class="slip" style="animation-delay:120ms"/>
+    <text x="588" y="280" text-anchor="end" class="number">8.0%</text>
+    <text x="52" y="312" class="language">TeX</text>
+    <rect x="253" y="300" width="242" height="9" rx="2" fill="#e1dac6"/>
+    <rect x="253" y="300" width="5.760" height="9" rx="2" fill="#6681ad" class="slip" style="animation-delay:180ms"/>
+    <text x="588" y="312" text-anchor="end" class="number">2.4%</text>
+    <text x="52" y="344" class="language">Other languages</text>
+    <rect x="253" y="332" width="242" height="9" rx="2" fill="#e1dac6"/>
+    <rect x="253" y="332" width="7.586" height="9" rx="2" fill="#9b3a2b" class="slip" style="animation-delay:240ms"/>
+    <text x="588" y="344" text-anchor="end" class="number">3.1%</text>
 </svg>

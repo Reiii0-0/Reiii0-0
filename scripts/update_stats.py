@@ -1,208 +1,196 @@
 #!/usr/bin/env python3
-"""Fetch live public GitHub repository metrics for Reiii0-0, regenerate animated assets/stats-card.svg,
-and bump the cache-busting query string in README.md so GitHub Camo refreshes immediately."""
+"""Refresh the profile card and its text equivalent from GitHub's public REST API."""
 
 from collections import Counter
-from datetime import datetime, timezone
-import html
+from dataclasses import dataclass
+from hashlib import sha256
+from html import escape
 import json
 import os
 from pathlib import Path
 import re
-import urllib.request
+from urllib.parse import quote, urlencode
+from urllib.request import Request, urlopen
 
 USERNAME = os.environ.get("GH_USERNAME", "Reiii0-0")
-TOKEN = os.environ.get("STATS_TOKEN") or os.environ.get("GITHUB_TOKEN", "")
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "assets" / "stats-card.svg"
-README = ROOT / "README.md"
+GITHUB_API = "https://api.github.com"
+PUBLIC_COMMIT_QUERY = f"author:{USERNAME} is:public"
+COLORS = ("#3d588c", "#4a68a0", "#294e84", "#6681ad", "#9b3a2b")
 
-QUERY = """
-query($login: String!) {
-  user(login: $login) {
-    repositories(first: 100, ownerAffiliations: OWNER, privacy: PUBLIC) {
-      totalCount
-      nodes {
-        stargazerCount
-        languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
-          edges { size node { name } }
-        }
-      }
+
+@dataclass(frozen=True)
+class Repository:
+    name: str
+    stars: int
+    pushed_at: str | None
+
+
+@dataclass(frozen=True)
+class Snapshot:
+    repositories: tuple[Repository, ...]
+    languages: tuple[tuple[str, int], ...]
+    public_commits: int
+
+
+def fetch(path):
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "User-Agent": "rei-github-profile",
+        "X-GitHub-Api-Version": "2022-11-28",
     }
-  }
-}
-"""
-
-COLORS = ["#fbf7ea", "#9ec0f0", "#d97b68", "#b7cde9", "#6d8bc0"]
-
-
-def fetch_stats() -> dict:
-    if not TOKEN:
-        raise RuntimeError("Missing GITHUB_TOKEN or STATS_TOKEN")
-    payload = json.dumps({"query": QUERY, "variables": {"login": USERNAME}}).encode("utf-8")
-    req = urllib.request.Request(
-        "https://api.github.com/graphql",
-        data=payload,
-        headers={
-            "Authorization": f"Bearer {TOKEN}",
-            "Content-Type": "application/json",
-            "User-Agent": "reiii0-0-stats-updater",
-        },
-        method="POST",
-    )
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
-    if "errors" in data:
-        raise RuntimeError(f"GraphQL error: {data['errors']}")
-
-    repos = data["data"]["user"]["repositories"]
-    langs = Counter()
-    total_stars = 0
-    for node in repos["nodes"]:
-        total_stars += node.get("stargazerCount", 0)
-        for edge in node["languages"]["edges"]:
-            langs[edge["node"]["name"]] += edge["size"]
-
-    total_bytes = sum(langs.values()) or 1
-    top5 = [(name, round(size * 100.0 / total_bytes, 1)) for name, size in langs.most_common(5)]
-    now_utc = datetime.now(timezone.utc)
-    lang_sig = "-".join(f"{int(round(pct * 10))}" for _, pct in top5[:3])
-    return {
-        "public_repos": repos["totalCount"],
-        "stars": total_stars,
-        "lang_count": len(langs),
-        "top_langs": top5,
-        "updated": now_utc.strftime("%b %d, %Y"),
-        "cache_key": f"r{repos['totalCount']}-s{total_stars}-{lang_sig}",
-    }
+    if token := os.environ.get("GITHUB_TOKEN"):
+        headers["Authorization"] = f"Bearer {token}"
+    with urlopen(Request(GITHUB_API + path, headers=headers), timeout=20) as response:
+        return json.load(response), response.headers.get("Link", "")
 
 
-def render_svg(stats: dict) -> str:
-    bar_x = 468
-    bar_w = 388
-    langs = stats["top_langs"]
-    rects = []
-    cursor = bar_x
-    for idx, (_, pct) in enumerate(langs):
-        seg_w = max(4, round(bar_w * (pct / 100.0)))
-        if idx == len(langs) - 1:
-            seg_w = max(4, (bar_x + bar_w) - cursor)
-        rects.append(f'    <rect x="{cursor}" y="88" width="{seg_w}" height="10" fill="{COLORS[idx % len(COLORS)]}" />')
-        cursor += seg_w
+def fetch_snapshot():
+    repos = []
+    languages = Counter()
+    user = quote(USERNAME, safe="")
+    page = 1
+    while True:
+        response, links = fetch(f"/users/{user}/repos?type=owner&per_page=100&page={page}")
+        for repo in response:
+            if repo["private"]:
+                continue
+            repos.append(Repository(repo["name"], repo["stargazers_count"], repo["pushed_at"]))
+            sizes, _ = fetch(f"/repos/{user}/{quote(repo['name'], safe='')}/languages")
+            languages.update(sizes)
+        if 'rel="next"' not in links:
+            break
+        page += 1
+    ranked = tuple(sorted(languages.items(), key=lambda item: (-item[1], item[0].casefold(), item[0])))
+    query = urlencode({"q": PUBLIC_COMMIT_QUERY, "per_page": 1})
+    commits, _ = fetch(f"/search/commits?{query}")
+    if commits["incomplete_results"]:
+        raise RuntimeError("GitHub returned an incomplete public commit search")
+    return Snapshot(tuple(repos), ranked, commits["total_count"])
 
-    if len(langs) >= 3:
-        headline_langs = f"{html.escape(langs[0][0])}, {html.escape(langs[1][0])} &amp; {html.escape(langs[2][0])}"
-    else:
-        headline_langs = html.escape(", ".join(n for n, _ in langs) or "Code")
 
-    legend_coords = [
-        (474, 126, 486, 606),
-        (678, 126, 690, 748),
-        (474, 154, 486, 562),
-        (618, 154, 630, 664),
-        (718, 154, 730, 804),
-    ]
-    legend_svg = []
-    for idx, (name, pct) in enumerate(langs[:5]):
-        cx, cy, tx, px = legend_coords[idx]
-        col = COLORS[idx % len(COLORS)]
-        short_name = html.escape(name[:16])
-        legend_svg.append(
-            f'  <circle cx="{cx}" cy="{cy}" r="4.5" fill="{col}" />\n'
-            f'  <text x="{tx}" y="{cy + 4}" fill="#fbf7ea" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12.5">{short_name}</text>\n'
-            f'  <text x="{px}" y="{cy + 4}" fill="#d5e4f8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12">{pct:.1f}%</text>'
+def language_mix(snapshot):
+    ranked = snapshot.languages
+    displayed = list(ranked[:4])
+    if len(ranked) > 4:
+        displayed.append(("Other languages", sum(size for _, size in ranked[4:])))
+    total = sum(size for _, size in ranked)
+    return [(name, 100 * size / total) for name, size in displayed] if total else []
+
+
+def render_svg(snapshot):
+    mixes = language_mix(snapshot)
+    rows = []
+    for index, (name, percent) in enumerate(mixes):
+        y = 216 + index * 32
+        label = name if len(name) <= 18 else f"{name[:17]}…"
+        rows.append(
+            f'    <text x="52" y="{y}" class="language">{escape(label)}</text>\n'
+            f'    <rect x="253" y="{y - 12}" width="242" height="9" rx="2" fill="#e1dac6"/>\n'
+            f'    <rect x="253" y="{y - 12}" width="{percent * 2.42:.3f}" height="9" rx="2" '
+            f'fill="{COLORS[index]}" class="slip" style="animation-delay:{index * 60}ms"/>\n'
+            f'    <text x="588" y="{y}" text-anchor="end" class="number">{percent:.1f}%</text>'
         )
-
-    sub_meta = (
-        f"{stats['lang_count']} languages · {stats['stars']} stars"
-        if stats["stars"] > 0
-        else f"{stats['lang_count']} languages · 5 featured"
-    )
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 206" width="100%" role="img" aria-label="Public repository archive and language breakdown for {USERNAME}">
-  <defs>
-    <linearGradient id="denimBg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#3c578a" />
-      <stop offset="100%" stop-color="#2c4470" />
-    </linearGradient>
-    <linearGradient id="barSheen" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
-      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.34" />
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
-    </linearGradient>
-    <clipPath id="barClip">
-      <rect x="{bar_x}" y="88" width="{bar_w}" height="10" rx="5" />
-    </clipPath>
-  </defs>
-
+    if not rows:
+        rows.append('    <text x="52" y="216" class="language">No language data available.</text>')
+    stars = sum(repo.stars for repo in snapshot.repositories)
+    description = ", ".join(f"{name} {percent:.1f}%" for name, percent in mixes)
+    height = 250 + (max(1, len(mixes)) - 1) * 32
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 {height}" width="640" height="{height}" role="img" aria-labelledby="title description">
+  <title id="title">The public archive</title>
+  <desc id="description">{snapshot.public_commits:,} indexed public commits, {len(snapshot.repositories)} public repositories, {stars} stars received, {len(snapshot.languages)} languages. {escape(description or 'No language data available.')}</desc>
   <style>
-    .live-ring {{
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: livePulse 2.8s cubic-bezier(0.23, 1, 0.32, 1) infinite;
-    }}
-    .sheen {{
-      animation: sheenSweep 6.5s ease-in-out infinite;
-    }}
-    @keyframes livePulse {{
-      0% {{ transform: scale(1); opacity: 0.6; }}
-      70% {{ transform: scale(2.3); opacity: 0; }}
-      100% {{ transform: scale(2.3); opacity: 0; }}
-    }}
-    @keyframes sheenSweep {{
-      0%, 20% {{ transform: translateX(-140px); }}
-      80%, 100% {{ transform: translateX(460px); }}
-    }}
-    @media (prefers-reduced-motion: reduce) {{
-      .live-ring, .sheen {{ animation: none !important; }}
+    .heading {{ font: 38px Georgia, serif; letter-spacing: -.7px; fill: #fbf7ea }}
+    .commits {{ font: 700 25px Georgia, serif; fill: #9b3a2b }}
+    .stats {{ font: 20px system-ui, sans-serif; fill: #1d3a63 }}
+    .label {{ font: 700 17px ui-monospace, monospace; letter-spacing: .35px; fill: #1d3a63 }}
+    .language {{ font: 20px system-ui, sans-serif; fill: #1d3a63 }}
+    .number {{ font: 19px ui-monospace, monospace; fill: #1d3a63 }}
+    @media (prefers-reduced-motion: no-preference) {{
+      .slip {{
+        transform-box: fill-box;
+        transform-origin: left center;
+        animation: file-slip 860ms cubic-bezier(.23, 1, .32, 1) backwards;
+      }}
+      .commits {{
+        animation: ink-stamp 420ms cubic-bezier(.23, 1, .32, 1) both;
+      }}
+      @keyframes ink-stamp {{
+        from {{ opacity: .65; transform: translateY(-4px) }}
+        to {{ opacity: 1; transform: translateY(0) }}
+      }}
+      @keyframes file-slip {{
+        from {{ transform: scaleX(.72); opacity: .55 }}
+        to {{ transform: scaleX(1); opacity: 1 }}
+      }}
     }}
   </style>
-
-  <rect x="1" y="1" width="898" height="204" rx="8" fill="url(#denimBg)" stroke="#7c98c9" stroke-opacity="0.45" stroke-width="1" />
-  <rect x="11" y="11" width="878" height="184" rx="4" fill="none" stroke="#fbf7ea" stroke-opacity="0.2" stroke-width="1" stroke-dasharray="6 6" />
-  <line x1="436" y1="26" x2="436" y2="180" stroke="#fbf7ea" stroke-opacity="0.22" stroke-width="1" />
-
-  <circle cx="40" cy="38" r="3.2" fill="#9ec0f0" class="live-ring" />
-  <circle cx="40" cy="38" r="3" fill="#e9f2ff" />
-  <text x="52" y="42" fill="#d5e4f8" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" letter-spacing="1.4">PUBLIC ARCHIVE · {USERNAME.upper()}</text>
-
-  <text x="36" y="102" fill="#fbf7ea" font-family="Georgia, 'Times New Roman', serif" font-size="48" font-weight="400">{stats['public_repos']}</text>
-  <text x="102" y="84" fill="#d5e4f8" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13">public repositories</text>
-  <text x="102" y="102" fill="#b7cde9" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12">{sub_meta}</text>
-
-  <line x1="36" y1="126" x2="404" y2="126" stroke="#fbf7ea" stroke-opacity="0.18" stroke-width="1" />
-  <text x="36" y="150" fill="#d5e4f8" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" letter-spacing="1">PORTFOLIO &amp; FIELD NOTES</text>
-  <text x="36" y="170" fill="#fbf7ea" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12.5">arrete.me · projects · writing</text>
-
-  <text x="468" y="42" fill="#d5e4f8" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" letter-spacing="1.4">PUBLIC REPOSITORY LANGUAGES</text>
-  <text x="468" y="68" fill="#fbf7ea" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="20">{headline_langs}</text>
-
-  <g clip-path="url(#barClip)">
-{chr(10).join(rects)}
-    <rect x="{bar_x}" y="88" width="90" height="10" fill="url(#barSheen)" class="sheen" />
-  </g>
-
-{chr(10).join(legend_svg)}
-
-  <text x="856" y="182" text-anchor="end" fill="#b7cde9" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5">Synced {stats['updated']} · {USERNAME}</text>
+  <rect x=".5" y=".5" width="639" height="{height - 1}" rx="14" fill="#3d588c" stroke="#3d588c"/>
+  <path d="M 21 18 V {height - 18}" stroke="#d5e4f8" stroke-width="1.5" stroke-dasharray="3 5" opacity=".68"/>
+  <path d="M 32 79 H 595 L 620 104 V {height - 17} H 32 Z" fill="#f9f5e8"/>
+  <path d="M 595 79 V 104 H 620 Z" fill="#e3d9bd"/>
+  <path d="M 32 79 H 595" stroke="#d5e4f8"/>
+  <text x="48" y="54" class="heading">The public archive</text>
+  <text x="52" y="118" class="commits">{snapshot.public_commits:,} public commits</text>
+  <text x="52" y="147" class="stats">{len(snapshot.repositories)} repos · {stars} stars received · {len(snapshot.languages)} languages</text>
+  <line x1="52" y1="162" x2="588" y2="162" stroke="#b9ad90"/>
+  <text x="52" y="184" class="label">LANGUAGE SHARE BY BYTES</text>
+{chr(10).join(rows)}
 </svg>
 """
 
 
-def bump_readme_cache(cache_key: str) -> None:
-    if not README.exists():
-        return
-    txt = README.read_text(encoding="utf-8")
-    updated = re.sub(
-        r'(\./assets/stats-card\.svg)(?:\?v=[^"\')\s]+)?',
-        rf'\1?v={cache_key}',
-        txt,
+def render_details(snapshot):
+    stars = sum(repo.stars for repo in snapshot.repositories)
+    mix = ", ".join(f"{name} {percent:.1f}%" for name, percent in language_mix(snapshot))
+    commit_url = "https://github.com/search?" + urlencode({"q": PUBLIC_COMMIT_QUERY, "type": "commits"})
+    lines = [
+        f"- **Public commits authored:** [{snapshot.public_commits:,}]({commit_url})",
+        f"- **Public repositories:** {len(snapshot.repositories)}",
+        f"- **Stars received across public repositories:** {stars}",
+        f"- **Languages detected:** {len(snapshot.languages)}",
+        f"- **Share of detected bytes:** {mix or 'No language data available.'}",
+        "",
+        "The commit count comes from GitHub Search and includes indexed commits authored by Rei "
+        "on default branches of public repositories, including work in other accounts.",
+        "",
+        "GitHub reports these bytes for public repositories owned by this account, including forks. "
+        "Percentages are rounded to one decimal place.",
+    ]
+    recent = sorted(
+        (repo for repo in snapshot.repositories if repo.pushed_at and repo.name.casefold() != USERNAME.casefold()),
+        key=lambda repo: (repo.pushed_at, repo.name.casefold()),
+        reverse=True,
+    )[:3]
+    if recent:
+        lines.extend(("", "**Recently pushed**", ""))
+        for repo in recent:
+            url = f"https://github.com/{quote(USERNAME, safe='')}/{quote(repo.name, safe='')}"
+            lines.append(f"- [`{repo.name}`]({url}) · {repo.pushed_at[:10]}")
+    return "\n".join(lines)
+
+
+def update(snapshot):
+    svg = render_svg(snapshot)
+    cache_key = sha256(svg.encode()).hexdigest()[:12]
+    readme_path = ROOT / "README.md"
+    readme = readme_path.read_text(encoding="utf-8")
+    readme, images = re.subn(
+        r'\./assets/stats-card\.svg(?:\?v=[^"]+)?',
+        f"./assets/stats-card.svg?v={cache_key}",
+        readme,
     )
-    if updated != txt:
-        README.write_text(updated, encoding="utf-8")
+    readme, blocks = re.subn(
+        r"(<!-- public-stats:start -->).*?(<!-- public-stats:end -->)",
+        lambda match: f"{match[1]}\n\n{render_details(snapshot)}\n\n{match[2]}",
+        readme,
+        flags=re.S,
+    )
+    if (images, blocks) != (1, 1):
+        raise ValueError("README must contain one stats image and one stats details block")
+    (ROOT / "assets" / "stats-card.svg").write_text(svg, encoding="utf-8")
+    readme_path.write_text(readme, encoding="utf-8")
 
 
 if __name__ == "__main__":
-    stats = fetch_stats()
-    OUT.write_text(render_svg(stats), encoding="utf-8")
-    bump_readme_cache(stats["cache_key"])
-    print(f"Updated {OUT} ({stats['public_repos']} public repos, {stats['lang_count']} languages, {stats['stars']} stars)")
+    update(fetch_snapshot())
