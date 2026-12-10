@@ -7,7 +7,7 @@
 ## GitHub activity
 
 <a href="https://github.com/Reiii0-0?tab=repositories">
-  <img src="./assets/stats-card.svg?v=03a41d27b9db" alt="Public GitHub activity and language mix. Browse Rei's public repositories." width="640" />
+  <img src="./assets/stats-card.svg?v=65966fbdb7bb" alt="Public GitHub activity and language mix. Browse Rei's public repositories." width="640" />
 </a>
 
 <details>
@@ -15,7 +15,7 @@
 
 <!-- public-stats:start -->
 
-- **Public commits authored:** [147](https://github.com/search?q=author%3AReiii0-0+is%3Apublic&type=commits)
+- **Public commits authored:** [148](https://github.com/search?q=author%3AReiii0-0+is%3Apublic&type=commits)
 - **Public repositories:** 10
 - **Stars received across public repositories:** 0
 - **Languages detected:** 12
