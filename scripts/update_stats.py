@@ -16,7 +16,6 @@ from urllib.request import Request, urlopen
 USERNAME = os.environ.get("GH_USERNAME", "Reiii0-0")
 ROOT = Path(__file__).resolve().parent.parent
 GITHUB_API = "https://api.github.com"
-PALETTE = ("#3d588c", "#4a68a0", "#294e84", "#6681ad", "#9b3a2b")
 MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 
 
@@ -225,105 +224,75 @@ def current_stats(snapshot):
 def render_svg(snapshot):
     current = current_stats(snapshot)
     rolling = snapshot.rolling_stats
-    mixes = language_mix(snapshot)
     max_month = max((count for _, count in rolling.monthly_contributions), default=1) or 1
     month_bars = []
     for index, (month, count) in enumerate(rolling.monthly_contributions):
-        x = 68 + index * 46
-        height = round(70 * count / max_month)
-        y = 329 - height
-        fill = "#294e84" if count == max_month else "#4a68a0"
+        x = 49 + index * 48
+        height = max(2, round(68 * count / max_month)) if count else 0
+        y = 338 - height
+        label = month.replace("'", "’")
+        fill = "#9b3a2b" if count == max_month else "#4a68a0"
         month_bars.append(
             f'    <g class="month"><title>{month}: {count} contributions</title>\n'
-            f'      <rect x="{x}" y="259" width="22" height="70" rx="2" class="track"/>\n'
+            f'      <rect x="{x}" y="270" width="22" height="68" rx="2" class="track"/>\n'
             f'      <rect x="{x}" y="{y}" width="22" height="{height}" rx="2" fill="{fill}" '
             f'class="month-bar" style="animation-delay:{index * 32}ms"/>\n'
-            f'      <text x="{x + 11}" y="350" text-anchor="middle" class="month-label">{escape(month)}</text>\n'
+            f'      <text x="{x + 11}" y="{max(258, y - 8)}" text-anchor="middle" class="month-count">{count}</text>\n'
+            f'      <text x="{x + 11}" y="366" text-anchor="middle" class="month-label">{escape(label)}</text>\n'
             f'    </g>'
         )
 
-    language_rows = []
-    for index, (name, percent) in enumerate(mixes):
-        y = 424 + index * 27
-        label = name if len(name) <= 18 else f"{name[:17]}…"
-        language_rows.append(
-            f'    <text x="54" y="{y}" class="language">{escape(label)}</text>\n'
-            f'    <rect x="248" y="{y - 11}" width="330" height="8" rx="2" class="track"/>\n'
-            f'    <rect x="248" y="{y - 11}" width="{percent * 3.3:.3f}" height="8" rx="2" '
-            f'fill="{PALETTE[index]}" class="slip" style="animation-delay:{index * 48}ms"/>\n'
-            f'    <text x="657" y="{y}" text-anchor="end" class="number">{percent:.1f}%</text>'
-        )
-    if not language_rows:
-        language_rows.append('    <text x="54" y="424" class="language">No language data available.</text>')
-
-    languages_description = ", ".join(f"{name} {percent:.1f}%" for name, percent in mixes)
     monthly_description = ", ".join(f"{month}: {count}" for month, count in rolling.monthly_contributions)
     description = (
-        f"{current.year} calendar-year commits: {current.commits}. "
-        f"Total GitHub contributions in the rolling last 365 days: {rolling.contributions}. "
-        f"Monthly contributions in that rolling period: {monthly_description}. "
-        f"{len(snapshot.repositories)} public repositories, {len(snapshot.languages)} detected languages. "
-        f"Language bytes: {languages_description or 'unavailable'}."
+        f"{current.year} calendar-year commit contributions: {current.commits}. "
+        f"Total contributions in the rolling 12-month window: {rolling.contributions}, "
+        f"from {rolling.start.isoformat()} through {rolling.end.isoformat()}. "
+        f"Monthly totals: {monthly_description}."
     )
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 584" width="720" height="584" role="img" aria-labelledby="title description">
-  <title id="title">GitHub activity, last 12 months</title>
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" width="720" height="430" role="img" aria-labelledby="title description">
+  <title id="title">Rei's GitHub activity archive</title>
   <desc id="description">{escape(description)}</desc>
   <style>
-    .heading {{ font: 34px Georgia, serif; letter-spacing: -.5px; fill: #fbf7ea }}
-    .eyebrow {{ font: 700 12px ui-monospace, monospace; letter-spacing: 1px; fill: #1d3a63 }}
-    .hero-count {{ font: 700 58px Georgia, serif; fill: #1d3a63 }}
-    .metric-label {{ font: 700 13px ui-monospace, monospace; letter-spacing: .45px; fill: #1d3a63 }}
-    .secondary-count {{ font: 700 30px Georgia, serif; fill: #1d3a63 }}
-    .detail {{ font: 16px system-ui, sans-serif; fill: #294e84 }}
+    .heading {{ font: 34px Georgia, serif; letter-spacing: -.6px; fill: #1d3a63 }}
+    .period {{ font: italic 15px Georgia, serif; fill: #3d5c86 }}
+    .count {{ font: 700 48px Georgia, serif; fill: #294e84; font-variant-numeric: lining-nums tabular-nums }}
+    .metric-label {{ font: 600 16px system-ui, sans-serif; fill: #1d3a63 }}
+    .metric-detail {{ font: 14px system-ui, sans-serif; fill: #3d5c86 }}
+    .chart-heading {{ font: italic 22px Georgia, serif; fill: #1d3a63 }}
     .month-label {{ font: 12px system-ui, sans-serif; fill: #1d3a63 }}
-    .language {{ font: 16px system-ui, sans-serif; fill: #1d3a63 }}
-    .number {{ font: 14px ui-monospace, monospace; fill: #1d3a63 }}
-    .track {{ fill: #e1dac6 }}
+    .month-count {{ font: 12px ui-monospace, monospace; fill: #1d3a63; font-variant-numeric: tabular-nums }}
+    .footnote {{ font: 13px system-ui, sans-serif; fill: #3d5c86 }}
+    .track {{ fill: #e3d9bd }}
     @media (prefers-reduced-motion: no-preference) {{
       .month-bar {{
         transform-box: fill-box;
         transform-origin: center bottom;
-        animation: bar-rise 720ms cubic-bezier(.23, 1, .32, 1) both;
+        animation: bar-rise 640ms cubic-bezier(.23, 1, .32, 1) both;
       }}
-      .slip {{
-        transform-box: fill-box;
-        transform-origin: left center;
-        animation: file-slip 680ms cubic-bezier(.23, 1, .32, 1) both;
-      }}
-      .hero-count {{ animation: ink-stamp 420ms cubic-bezier(.23, 1, .32, 1) both; }}
       @keyframes bar-rise {{
-        from {{ transform: scaleY(.08); opacity: .45 }}
+        from {{ transform: scaleY(.06); opacity: .55 }}
         to {{ transform: scaleY(1); opacity: 1 }}
-      }}
-      @keyframes file-slip {{
-        from {{ transform: scaleX(.75); opacity: .55 }}
-        to {{ transform: scaleX(1); opacity: 1 }}
-      }}
-      @keyframes ink-stamp {{
-        from {{ opacity: .55; transform: translateY(-4px) }}
-        to {{ opacity: 1; transform: translateY(0) }}
       }}
     }}
   </style>
-  <rect x=".5" y=".5" width="719" height="583" rx="14" fill="#3d588c"/>
-  <path d="M 21 18 V 566" stroke="#d5e4f8" stroke-width="1.5" stroke-dasharray="3 5" opacity=".68"/>
-  <text x="48" y="52" class="heading">One record at a time.</text>
-  <text x="670" y="49" text-anchor="end" class="eyebrow" style="fill:#d5e4f8">PROFILE ACTIVITY</text>
-  <path d="M 32 78 H 660 L 688 106 V 566 H 32 Z" fill="#f9f5e8"/>
-  <path d="M 660 78 V 106 H 688 Z" fill="#e3d9bd"/>
-  <text x="54" y="108" class="eyebrow" style="fill:#9b3a2b">ROLLING WINDOW · {rolling.start.strftime('%d %b %Y')} — {rolling.end.strftime('%d %b %Y')}</text>
-  <text x="54" y="174" class="hero-count">{current.commits:,}</text>
-  <text x="176" y="143" class="metric-label">COMMIT CONTRIBUTIONS · {current.year}</text>
-  <text x="176" y="170" class="detail">calendar year</text>
-  <text x="657" y="145" text-anchor="end" class="secondary-count">{rolling.contributions:,}</text>
-  <text x="657" y="170" text-anchor="end" class="metric-label">TOTAL CONTRIBUTIONS · LAST 12 MONTHS</text>
-  <text x="54" y="198" class="detail">{len(snapshot.repositories)} public repos · {len(snapshot.languages)} languages detected</text>
-  <line x1="54" y1="211" x2="657" y2="211" stroke="#b9ad90"/>
-  <text x="54" y="237" class="eyebrow">CONTRIBUTIONS BY MONTH · LAST 12 MONTHS</text>
+  <rect x=".5" y=".5" width="719" height="429" fill="#f9f5e8" stroke="#d8cfb9"/>
+  <line x1="32" y1="20" x2="688" y2="20" stroke="#4a68a0" stroke-width="2"/>
+  <text x="42" y="59" class="heading">Activity archive</text>
+  <text x="676" y="55" text-anchor="end" class="period">{rolling.start.strftime('%d %b %Y')} to {rolling.end.strftime('%d %b %Y')}</text>
+  <line x1="42" y1="82" x2="678" y2="82" stroke="#b9ad90"/>
+  <text x="42" y="157" class="count">{current.commits:,}</text>
+  <text x="158" y="132" class="metric-label">Commit contributions</text>
+  <text x="158" y="157" class="metric-detail">{current.year} calendar year</text>
+  <line x1="352" y1="108" x2="352" y2="174" stroke="#d8cfb9"/>
+  <text x="380" y="157" class="count">{rolling.contributions:,}</text>
+  <text x="509" y="132" class="metric-label">Total contributions</text>
+  <text x="509" y="157" class="metric-detail">Rolling 12 months</text>
+  <line x1="42" y1="192" x2="678" y2="192" stroke="#b9ad90"/>
+  <text x="42" y="226" class="chart-heading">Contributions by month</text>
+  <text x="678" y="224" text-anchor="end" class="metric-detail">First and last months are partial</text>
 {chr(10).join(month_bars)}
-  <line x1="54" y1="370" x2="657" y2="370" stroke="#b9ad90"/>
-  <text x="54" y="395" class="eyebrow">LANGUAGE MIX · BY REPOSITORY BYTES</text>
-{chr(10).join(language_rows)}
+  <line x1="42" y1="385" x2="678" y2="385" stroke="#b9ad90"/>
+  <text x="42" y="411" class="footnote">Monthly totals follow GitHub's profile contribution calendar.</text>
 </svg>
 """
 
@@ -343,19 +312,22 @@ def render_details(snapshot):
         f"| [{item.year}]({year_link(item.year)}) | {item.commits:,} | {item.contributions:,} |"
         for item in snapshot.annual_stats
     )
-    monthly = " · ".join(
-        f"{month} {count}" for month, count in rolling.monthly_contributions
+    monthly_rows = ["| Month | Contributions |", "|:--|--:|"]
+    monthly_rows.extend(
+        f"| {month} | {count:,} |" for month, count in rolling.monthly_contributions
     )
     lines = [
-        "**By calendar year**",
+        "**Calendar-year totals**",
         "",
         *annual_rows,
         "",
-        f"**Total contributions in the last 12 months:** {rolling.contributions:,} · {rolling.start.isoformat()} to {rolling.end.isoformat()}.",
+        f"**Rolling 12-month total:** {rolling.contributions:,} · {rolling.start.isoformat()} to {rolling.end.isoformat()}.",
         "",
-        f"**Last 12 months by month:** {monthly}",
+        "**Monthly contributions**",
         "",
-        f"The banner's rolling total matches GitHub's profile label, 'contributions in the last year.' The table above uses calendar years, so the 2026 total can differ.",
+        *monthly_rows,
+        "",
+        "Calendar-year and rolling-year totals cover different date ranges.",
         "",
         f"**Most commit contributions in {current.year}**",
         "",
@@ -370,7 +342,7 @@ def render_details(snapshot):
             "",
             f"**Language share by bytes:** {mix or 'No language data available.'}",
             "",
-            "Commit figures use GitHub's yearly contribution data and may include commits credited through co-authorship. Total contributions follow GitHub's profile calendar and can include private or restricted activity; they are not all commits. Monthly bars count all contribution types.",
+            "Commit totals use GitHub's yearly contribution data and may include co-authored commits. Total and monthly counts follow GitHub's profile calendar and include contribution types beyond commits.",
             "",
             "Language bytes come from public repositories owned by this account, including forks. Percentages are rounded to one decimal place.",
         ]
@@ -392,11 +364,23 @@ def render_details(snapshot):
 def update(snapshot):
     svg = render_svg(snapshot)
     cache_key = sha256(svg.encode()).hexdigest()[:12]
+    current = current_stats(snapshot)
+    rolling = snapshot.rolling_stats
+    image_alt = (
+        f"{current.commits:,} commit contributions in {current.year}, and "
+        f"{rolling.contributions:,} total contributions from {rolling.start.isoformat()} "
+        f"through {rolling.end.isoformat()}. Monthly contribution chart."
+    )
     readme_path = ROOT / "README.md"
     readme = readme_path.read_text(encoding="utf-8")
     readme, images = re.subn(
         r'\./assets/stats-card\.svg(?:\?v=[^"]+)?',
         f"./assets/stats-card.svg?v={cache_key}",
+        readme,
+    )
+    readme, alts = re.subn(
+        r'(stats-card\.svg\?v=[^"]+"\s+alt=")[^"]*(")',
+        lambda match: f'{match[1]}{escape(image_alt)}{match[2]}',
         readme,
     )
     readme, blocks = re.subn(
@@ -405,7 +389,7 @@ def update(snapshot):
         readme,
         flags=re.S,
     )
-    if (images, blocks) != (1, 1):
+    if (images, alts, blocks) != (1, 1, 1):
         raise ValueError("README must contain one stats image and one stats details block")
     (ROOT / "assets" / "stats-card.svg").write_text(svg, encoding="utf-8")
     readme_path.write_text(readme, encoding="utf-8")

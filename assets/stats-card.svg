@@ -1,143 +1,122 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 584" width="720" height="584" role="img" aria-labelledby="title description">
-  <title id="title">GitHub activity, last 12 months</title>
-  <desc id="description">2026 calendar-year commits: 294. Total GitHub contributions in the rolling last 365 days: 462. Monthly contributions in that rolling period: Dec &#x27;25: 7, Jan: 37, Feb: 7, Mar: 3, Apr: 34, May: 123, Jun: 30, Jul: 6, Aug: 26, Sep: 24, Oct: 99, Nov: 31, Dec &#x27;26: 35. 10 public repositories, 12 detected languages. Language bytes: Jupyter Notebook 74.1%, Python 12.4%, TypeScript 8.0%, TeX 2.4%, Other languages 3.1%.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" width="720" height="430" role="img" aria-labelledby="title description">
+  <title id="title">Rei's GitHub activity archive</title>
+  <desc id="description">2026 calendar-year commit contributions: 298. Total contributions in the rolling 12-month window: 466, from 2025-12-11 through 2026-12-11. Monthly totals: Dec &#x27;25: 7, Jan: 37, Feb: 7, Mar: 3, Apr: 34, May: 123, Jun: 30, Jul: 6, Aug: 26, Sep: 23, Oct: 100, Nov: 34, Dec &#x27;26: 36.</desc>
   <style>
-    .heading { font: 34px Georgia, serif; letter-spacing: -.5px; fill: #fbf7ea }
-    .eyebrow { font: 700 12px ui-monospace, monospace; letter-spacing: 1px; fill: #1d3a63 }
-    .hero-count { font: 700 58px Georgia, serif; fill: #1d3a63 }
-    .metric-label { font: 700 13px ui-monospace, monospace; letter-spacing: .45px; fill: #1d3a63 }
-    .secondary-count { font: 700 30px Georgia, serif; fill: #1d3a63 }
-    .detail { font: 16px system-ui, sans-serif; fill: #294e84 }
+    .heading { font: 34px Georgia, serif; letter-spacing: -.6px; fill: #1d3a63 }
+    .period { font: italic 15px Georgia, serif; fill: #3d5c86 }
+    .count { font: 700 48px Georgia, serif; fill: #294e84; font-variant-numeric: lining-nums tabular-nums }
+    .metric-label { font: 600 16px system-ui, sans-serif; fill: #1d3a63 }
+    .metric-detail { font: 14px system-ui, sans-serif; fill: #3d5c86 }
+    .chart-heading { font: italic 22px Georgia, serif; fill: #1d3a63 }
     .month-label { font: 12px system-ui, sans-serif; fill: #1d3a63 }
-    .language { font: 16px system-ui, sans-serif; fill: #1d3a63 }
-    .number { font: 14px ui-monospace, monospace; fill: #1d3a63 }
-    .track { fill: #e1dac6 }
+    .month-count { font: 12px ui-monospace, monospace; fill: #1d3a63; font-variant-numeric: tabular-nums }
+    .footnote { font: 13px system-ui, sans-serif; fill: #3d5c86 }
+    .track { fill: #e3d9bd }
     @media (prefers-reduced-motion: no-preference) {
       .month-bar {
         transform-box: fill-box;
         transform-origin: center bottom;
-        animation: bar-rise 720ms cubic-bezier(.23, 1, .32, 1) both;
+        animation: bar-rise 640ms cubic-bezier(.23, 1, .32, 1) both;
       }
-      .slip {
-        transform-box: fill-box;
-        transform-origin: left center;
-        animation: file-slip 680ms cubic-bezier(.23, 1, .32, 1) both;
-      }
-      .hero-count { animation: ink-stamp 420ms cubic-bezier(.23, 1, .32, 1) both; }
       @keyframes bar-rise {
-        from { transform: scaleY(.08); opacity: .45 }
+        from { transform: scaleY(.06); opacity: .55 }
         to { transform: scaleY(1); opacity: 1 }
-      }
-      @keyframes file-slip {
-        from { transform: scaleX(.75); opacity: .55 }
-        to { transform: scaleX(1); opacity: 1 }
-      }
-      @keyframes ink-stamp {
-        from { opacity: .55; transform: translateY(-4px) }
-        to { opacity: 1; transform: translateY(0) }
       }
     }
   </style>
-  <rect x=".5" y=".5" width="719" height="583" rx="14" fill="#3d588c"/>
-  <path d="M 21 18 V 566" stroke="#d5e4f8" stroke-width="1.5" stroke-dasharray="3 5" opacity=".68"/>
-  <text x="48" y="52" class="heading">One record at a time.</text>
-  <text x="670" y="49" text-anchor="end" class="eyebrow" style="fill:#d5e4f8">PROFILE ACTIVITY</text>
-  <path d="M 32 78 H 660 L 688 106 V 566 H 32 Z" fill="#f9f5e8"/>
-  <path d="M 660 78 V 106 H 688 Z" fill="#e3d9bd"/>
-  <text x="54" y="108" class="eyebrow" style="fill:#9b3a2b">ROLLING WINDOW · 11 Dec 2025 — 11 Dec 2026</text>
-  <text x="54" y="174" class="hero-count">294</text>
-  <text x="176" y="143" class="metric-label">COMMIT CONTRIBUTIONS · 2026</text>
-  <text x="176" y="170" class="detail">calendar year</text>
-  <text x="657" y="145" text-anchor="end" class="secondary-count">462</text>
-  <text x="657" y="170" text-anchor="end" class="metric-label">TOTAL CONTRIBUTIONS · LAST 12 MONTHS</text>
-  <text x="54" y="198" class="detail">10 public repos · 12 languages detected</text>
-  <line x1="54" y1="211" x2="657" y2="211" stroke="#b9ad90"/>
-  <text x="54" y="237" class="eyebrow">CONTRIBUTIONS BY MONTH · LAST 12 MONTHS</text>
+  <rect x=".5" y=".5" width="719" height="429" fill="#f9f5e8" stroke="#d8cfb9"/>
+  <line x1="32" y1="20" x2="688" y2="20" stroke="#4a68a0" stroke-width="2"/>
+  <text x="42" y="59" class="heading">Activity archive</text>
+  <text x="676" y="55" text-anchor="end" class="period">11 Dec 2025 to 11 Dec 2026</text>
+  <line x1="42" y1="82" x2="678" y2="82" stroke="#b9ad90"/>
+  <text x="42" y="157" class="count">298</text>
+  <text x="158" y="132" class="metric-label">Commit contributions</text>
+  <text x="158" y="157" class="metric-detail">2026 calendar year</text>
+  <line x1="352" y1="108" x2="352" y2="174" stroke="#d8cfb9"/>
+  <text x="380" y="157" class="count">466</text>
+  <text x="509" y="132" class="metric-label">Total contributions</text>
+  <text x="509" y="157" class="metric-detail">Rolling 12 months</text>
+  <line x1="42" y1="192" x2="678" y2="192" stroke="#b9ad90"/>
+  <text x="42" y="226" class="chart-heading">Contributions by month</text>
+  <text x="678" y="224" text-anchor="end" class="metric-detail">First and last months are partial</text>
     <g class="month"><title>Dec '25: 7 contributions</title>
-      <rect x="68" y="259" width="22" height="70" rx="2" class="track"/>
-      <rect x="68" y="325" width="22" height="4" rx="2" fill="#4a68a0" class="month-bar" style="animation-delay:0ms"/>
-      <text x="79" y="350" text-anchor="middle" class="month-label">Dec &#x27;25</text>
+      <rect x="49" y="270" width="22" height="68" rx="2" class="track"/>
+      <rect x="49" y="334" width="22" height="4" rx="2" fill="#4a68a0" class="month-bar" style="animation-delay:0ms"/>
+      <text x="60" y="326" text-anchor="middle" class="month-count">7</text>
+      <text x="60" y="366" text-anchor="middle" class="month-label">Dec ’25</text>
     </g>
     <g class="month"><title>Jan: 37 contributions</title>
-      <rect x="114" y="259" width="22" height="70" rx="2" class="track"/>
-      <rect x="114" y="308" width="22" height="21" rx="2" fill="#4a68a0" class="month-bar" style="animation-delay:32ms"/>
-      <text x="125" y="350" text-anchor="middle" class="month-label">Jan</text>
+      <rect x="97" y="270" width="22" height="68" rx="2" class="track"/>
+      <rect x="97" y="318" width="22" height="20" rx="2" fill="#4a68a0" class="month-bar" style="animation-delay:32ms"/>
+      <text x="108" y="310" text-anchor="middle" class="month-count">37</text>
+      <text x="108" y="366" text-anchor="middle" class="month-label">Jan</text>
     </g>
     <g class="month"><title>Feb: 7 contributions</title>
-      <rect x="160" y="259" width="22" height="70" rx="2" class="track"/>
-      <rect x="160" y="325" width="22" height="4" rx="2" fill="#4a68a0" class="month-bar" style="animation-delay:64ms"/>
-      <text x="171" y="350" text-anchor="middle" class="month-label">Feb</text>
+      <rect x="145" y="270" width="22" height="68" rx="2" class="track"/>
+      <rect x="145" y="334" width="22" height="4" rx="2" fill="#4a68a0" class="month-bar" style="animation-delay:64ms"/>
+      <text x="156" y="326" text-anchor="middle" class="month-count">7</text>
+      <text x="156" y="366" text-anchor="middle" class="month-label">Feb</text>
     </g>
     <g class="month"><title>Mar: 3 contributions</title>
-      <rect x="206" y="259" width="22" height="70" rx="2" class="track"/>
-      <rect x="206" y="327" width="22" height="2" rx="2" fill="#4a68a0" class="month-bar" style="animation-delay:96ms"/>
-      <text x="217" y="350" text-anchor="middle" class="month-label">Mar</text>
+      <rect x="193" y="270" width="22" height="68" rx="2" class="track"/>
+      <rect x="193" y="336" width="22" height="2" rx="2" fill="#4a68a0" class="month-bar" style="animation-delay:96ms"/>
+      <text x="204" y="328" text-anchor="middle" class="month-count">3</text>
+      <text x="204" y="366" text-anchor="middle" class="month-label">Mar</text>
     </g>
     <g class="month"><title>Apr: 34 contributions</title>
-      <rect x="252" y="259" width="22" height="70" rx="2" class="track"/>
-      <rect x="252" y="310" width="22" height="19" rx="2" fill="#4a68a0" class="month-bar" style="animation-delay:128ms"/>
-      <text x="263" y="350" text-anchor="middle" class="month-label">Apr</text>
+      <rect x="241" y="270" width="22" height="68" rx="2" class="track"/>
+      <rect x="241" y="319" width="22" height="19" rx="2" fill="#4a68a0" class="month-bar" style="animation-delay:128ms"/>
+      <text x="252" y="311" text-anchor="middle" class="month-count">34</text>
+      <text x="252" y="366" text-anchor="middle" class="month-label">Apr</text>
     </g>
     <g class="month"><title>May: 123 contributions</title>
-      <rect x="298" y="259" width="22" height="70" rx="2" class="track"/>
-      <rect x="298" y="259" width="22" height="70" rx="2" fill="#294e84" class="month-bar" style="animation-delay:160ms"/>
-      <text x="309" y="350" text-anchor="middle" class="month-label">May</text>
+      <rect x="289" y="270" width="22" height="68" rx="2" class="track"/>
+      <rect x="289" y="270" width="22" height="68" rx="2" fill="#9b3a2b" class="month-bar" style="animation-delay:160ms"/>
+      <text x="300" y="262" text-anchor="middle" class="month-count">123</text>
+      <text x="300" y="366" text-anchor="middle" class="month-label">May</text>
     </g>
     <g class="month"><title>Jun: 30 contributions</title>
-      <rect x="344" y="259" width="22" height="70" rx="2" class="track"/>
-      <rect x="344" y="312" width="22" height="17" rx="2" fill="#4a68a0" class="month-bar" style="animation-delay:192ms"/>
-      <text x="355" y="350" text-anchor="middle" class="month-label">Jun</text>
+      <rect x="337" y="270" width="22" height="68" rx="2" class="track"/>
+      <rect x="337" y="321" width="22" height="17" rx="2" fill="#4a68a0" class="month-bar" style="animation-delay:192ms"/>
+      <text x="348" y="313" text-anchor="middle" class="month-count">30</text>
+      <text x="348" y="366" text-anchor="middle" class="month-label">Jun</text>
     </g>
     <g class="month"><title>Jul: 6 contributions</title>
-      <rect x="390" y="259" width="22" height="70" rx="2" class="track"/>
-      <rect x="390" y="326" width="22" height="3" rx="2" fill="#4a68a0" class="month-bar" style="animation-delay:224ms"/>
-      <text x="401" y="350" text-anchor="middle" class="month-label">Jul</text>
+      <rect x="385" y="270" width="22" height="68" rx="2" class="track"/>
+      <rect x="385" y="335" width="22" height="3" rx="2" fill="#4a68a0" class="month-bar" style="animation-delay:224ms"/>
+      <text x="396" y="327" text-anchor="middle" class="month-count">6</text>
+      <text x="396" y="366" text-anchor="middle" class="month-label">Jul</text>
     </g>
     <g class="month"><title>Aug: 26 contributions</title>
-      <rect x="436" y="259" width="22" height="70" rx="2" class="track"/>
-      <rect x="436" y="314" width="22" height="15" rx="2" fill="#4a68a0" class="month-bar" style="animation-delay:256ms"/>
-      <text x="447" y="350" text-anchor="middle" class="month-label">Aug</text>
+      <rect x="433" y="270" width="22" height="68" rx="2" class="track"/>
+      <rect x="433" y="324" width="22" height="14" rx="2" fill="#4a68a0" class="month-bar" style="animation-delay:256ms"/>
+      <text x="444" y="316" text-anchor="middle" class="month-count">26</text>
+      <text x="444" y="366" text-anchor="middle" class="month-label">Aug</text>
     </g>
-    <g class="month"><title>Sep: 24 contributions</title>
-      <rect x="482" y="259" width="22" height="70" rx="2" class="track"/>
-      <rect x="482" y="315" width="22" height="14" rx="2" fill="#4a68a0" class="month-bar" style="animation-delay:288ms"/>
-      <text x="493" y="350" text-anchor="middle" class="month-label">Sep</text>
+    <g class="month"><title>Sep: 23 contributions</title>
+      <rect x="481" y="270" width="22" height="68" rx="2" class="track"/>
+      <rect x="481" y="325" width="22" height="13" rx="2" fill="#4a68a0" class="month-bar" style="animation-delay:288ms"/>
+      <text x="492" y="317" text-anchor="middle" class="month-count">23</text>
+      <text x="492" y="366" text-anchor="middle" class="month-label">Sep</text>
     </g>
-    <g class="month"><title>Oct: 99 contributions</title>
-      <rect x="528" y="259" width="22" height="70" rx="2" class="track"/>
-      <rect x="528" y="273" width="22" height="56" rx="2" fill="#4a68a0" class="month-bar" style="animation-delay:320ms"/>
-      <text x="539" y="350" text-anchor="middle" class="month-label">Oct</text>
+    <g class="month"><title>Oct: 100 contributions</title>
+      <rect x="529" y="270" width="22" height="68" rx="2" class="track"/>
+      <rect x="529" y="283" width="22" height="55" rx="2" fill="#4a68a0" class="month-bar" style="animation-delay:320ms"/>
+      <text x="540" y="275" text-anchor="middle" class="month-count">100</text>
+      <text x="540" y="366" text-anchor="middle" class="month-label">Oct</text>
     </g>
-    <g class="month"><title>Nov: 31 contributions</title>
-      <rect x="574" y="259" width="22" height="70" rx="2" class="track"/>
-      <rect x="574" y="311" width="22" height="18" rx="2" fill="#4a68a0" class="month-bar" style="animation-delay:352ms"/>
-      <text x="585" y="350" text-anchor="middle" class="month-label">Nov</text>
+    <g class="month"><title>Nov: 34 contributions</title>
+      <rect x="577" y="270" width="22" height="68" rx="2" class="track"/>
+      <rect x="577" y="319" width="22" height="19" rx="2" fill="#4a68a0" class="month-bar" style="animation-delay:352ms"/>
+      <text x="588" y="311" text-anchor="middle" class="month-count">34</text>
+      <text x="588" y="366" text-anchor="middle" class="month-label">Nov</text>
     </g>
-    <g class="month"><title>Dec '26: 35 contributions</title>
-      <rect x="620" y="259" width="22" height="70" rx="2" class="track"/>
-      <rect x="620" y="309" width="22" height="20" rx="2" fill="#4a68a0" class="month-bar" style="animation-delay:384ms"/>
-      <text x="631" y="350" text-anchor="middle" class="month-label">Dec &#x27;26</text>
+    <g class="month"><title>Dec '26: 36 contributions</title>
+      <rect x="625" y="270" width="22" height="68" rx="2" class="track"/>
+      <rect x="625" y="318" width="22" height="20" rx="2" fill="#4a68a0" class="month-bar" style="animation-delay:384ms"/>
+      <text x="636" y="310" text-anchor="middle" class="month-count">36</text>
+      <text x="636" y="366" text-anchor="middle" class="month-label">Dec ’26</text>
     </g>
-  <line x1="54" y1="370" x2="657" y2="370" stroke="#b9ad90"/>
-  <text x="54" y="395" class="eyebrow">LANGUAGE MIX · BY REPOSITORY BYTES</text>
-    <text x="54" y="424" class="language">Jupyter Notebook</text>
-    <rect x="248" y="413" width="330" height="8" rx="2" class="track"/>
-    <rect x="248" y="413" width="244.516" height="8" rx="2" fill="#3d588c" class="slip" style="animation-delay:0ms"/>
-    <text x="657" y="424" text-anchor="end" class="number">74.1%</text>
-    <text x="54" y="451" class="language">Python</text>
-    <rect x="248" y="440" width="330" height="8" rx="2" class="track"/>
-    <rect x="248" y="440" width="40.938" height="8" rx="2" fill="#4a68a0" class="slip" style="animation-delay:48ms"/>
-    <text x="657" y="451" text-anchor="end" class="number">12.4%</text>
-    <text x="54" y="478" class="language">TypeScript</text>
-    <rect x="248" y="467" width="330" height="8" rx="2" class="track"/>
-    <rect x="248" y="467" width="26.347" height="8" rx="2" fill="#294e84" class="slip" style="animation-delay:96ms"/>
-    <text x="657" y="478" text-anchor="end" class="number">8.0%</text>
-    <text x="54" y="505" class="language">TeX</text>
-    <rect x="248" y="494" width="330" height="8" rx="2" class="track"/>
-    <rect x="248" y="494" width="7.855" height="8" rx="2" fill="#6681ad" class="slip" style="animation-delay:144ms"/>
-    <text x="657" y="505" text-anchor="end" class="number">2.4%</text>
-    <text x="54" y="532" class="language">Other languages</text>
-    <rect x="248" y="521" width="330" height="8" rx="2" class="track"/>
-    <rect x="248" y="521" width="10.345" height="8" rx="2" fill="#9b3a2b" class="slip" style="animation-delay:192ms"/>
-    <text x="657" y="532" text-anchor="end" class="number">3.1%</text>
+  <line x1="42" y1="385" x2="678" y2="385" stroke="#b9ad90"/>
+  <text x="42" y="411" class="footnote">Monthly totals follow GitHub's profile contribution calendar.</text>
 </svg>
