@@ -305,6 +305,7 @@ def render_details(snapshot):
         [
             "",
             f"**Public profile:** {len(snapshot.repositories)} repositories · {stars} stars received · {len(snapshot.languages)} languages.",
+            "",
             f"**Language share by bytes:** {mix or 'No language data available.'}",
             "",
             "Commit figures use GitHub's yearly contribution data and may include commits credited through co-authorship. Total contributions follow GitHub's profile calendar and can include private or restricted activity; they are not all commits. Monthly bars count all contribution types.",

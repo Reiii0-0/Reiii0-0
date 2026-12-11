@@ -7,7 +7,7 @@
 ## Activity by year
 
 <a href="https://github.com/Reiii0-0?tab=overview">
-  <img src="./assets/stats-card.svg?v=2f43ede09f96" alt="Annual GitHub commit contributions, total contributions, monthly activity, and language mix. Expand the details for exact values." width="720" />
+  <img src="./assets/stats-card.svg?v=02c4092e4f1e" alt="Annual GitHub commit contributions, total contributions, monthly activity, and language mix. Expand the details for exact values." width="720" />
 </a>
 
 <details>
@@ -23,7 +23,7 @@
 | [2025](https://github.com/Reiii0-0?tab=overview&from=2025-01-01&to=2025-12-31) | 2 | 137 |
 | [2024](https://github.com/Reiii0-0?tab=overview&from=2024-01-01&to=2024-12-31) | 0 | 1 |
 
-**2026 contributions by month:** Jan 37 · Feb 7 · Mar 3 · Apr 34 · May 123 · Jun 30 · Jul 6 · Aug 26 · Sep 24 · Oct 99 · Nov 31 · Dec 33
+**2026 contributions by month:** Jan 37 · Feb 7 · Mar 3 · Apr 34 · May 123 · Jun 30 · Jul 6 · Aug 26 · Sep 23 · Oct 100 · Nov 31 · Dec 33
 
 **Most commit contributions in 2026**
 
@@ -34,6 +34,7 @@
 - [Brave110705/KI-Tugas-ETS](https://github.com/Brave110705/KI-Tugas-ETS) · 20 commits
 
 **Public profile:** 10 repositories · 0 stars received · 12 languages.
+
 **Language share by bytes:** Jupyter Notebook 74.1%, Python 12.4%, TypeScript 8.0%, TeX 2.4%, Other languages 3.1%
 
 Commit figures use GitHub's yearly contribution data and may include commits credited through co-authorship. Total contributions follow GitHub's profile calendar and can include private or restricted activity; they are not all commits. Monthly bars count all contribution types.
