@@ -4,26 +4,30 @@
 
 [Explore arrete.me](https://arrete.me/) · [Read field notes](https://arrete.me/writing/) · [About me](https://arrete.me/about/)
 
-## Activity by year
+## GitHub activity
 
 <a href="https://github.com/Reiii0-0?tab=overview">
-  <img src="./assets/stats-card.svg?v=b0f742f49b79" alt="Annual GitHub commit contributions, total contributions, monthly activity, and language mix. Expand the details for exact values." width="720" />
+  <img src="./assets/stats-card.svg?v=cd0705c58ef6" alt="GitHub commit contributions by calendar year and a rolling twelve-month total that matches the profile activity count. Expand details for exact monthly values." width="720" />
 </a>
 
 <details>
-<summary>Explore yearly totals, monthly contributions, and repositories</summary>
+<summary>Explore calendar years, rolling totals, and repositories</summary>
 
 <!-- public-stats:start -->
 
-**By year**
+**By calendar year**
 
-| Year | Commit contributions | Total contributions |
+| Calendar year | Commit contributions | Total contributions |
 |---:|---:|---:|
 | [2026](https://github.com/Reiii0-0?tab=overview&from=2026-01-01&to=2026-12-31) | 293 | 454 |
 | [2025](https://github.com/Reiii0-0?tab=overview&from=2025-01-01&to=2025-12-31) | 2 | 137 |
 | [2024](https://github.com/Reiii0-0?tab=overview&from=2024-01-01&to=2024-12-31) | 0 | 1 |
 
-**2026 contributions by month:** Jan 37 · Feb 7 · Mar 3 · Apr 34 · May 123 · Jun 30 · Jul 6 · Aug 26 · Sep 24 · Oct 99 · Nov 31 · Dec 34
+**Total contributions in the last 12 months:** 461 · 2025-12-11 to 2026-12-11.
+
+**Last 12 months by month:** Dec '25 7 · Jan 37 · Feb 7 · Mar 3 · Apr 34 · May 123 · Jun 30 · Jul 6 · Aug 26 · Sep 23 · Oct 100 · Nov 31 · Dec '26 34
+
+The banner's rolling total matches GitHub's profile label, 'contributions in the last year.' The table above uses calendar years, so the 2026 total can differ.
 
 **Most commit contributions in 2026**
 

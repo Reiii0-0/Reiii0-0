@@ -3,7 +3,7 @@
 
 from collections import Counter
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, timedelta
 from hashlib import sha256
 from html import escape
 import json
@@ -37,11 +37,21 @@ class AnnualStats:
 
 
 @dataclass(frozen=True)
+class RollingStats:
+    start: date
+    end: date
+    commits: int
+    contributions: int
+    monthly_contributions: tuple[tuple[str, int], ...]
+
+
+@dataclass(frozen=True)
 class Snapshot:
     year: int
     repositories: tuple[Repository, ...]
     languages: tuple[tuple[str, int], ...]
     annual_stats: tuple[AnnualStats, ...]
+    rolling_stats: RollingStats
 
 
 def headers():
@@ -75,8 +85,18 @@ def fetch_graphql(query):
     return result["data"]["user"]
 
 
-def annual_query(years):
-    fields = []
+def annual_query(years, rolling_start, rolling_end):
+    rolling_from = f"{rolling_start.isoformat()}T00:00:00Z"
+    rolling_to = f"{rolling_end.isoformat()}T23:59:59Z"
+    fields = [
+        f'''rolling: contributionsCollection(from: "{rolling_from}", to: "{rolling_to}") {{
+          totalCommitContributions
+          contributionCalendar {{
+            totalContributions
+            weeks {{ contributionDays {{ date contributionCount }} }}
+          }}
+        }}'''
+    ]
     for year in years:
         start = f"{year}-01-01T00:00:00Z"
         end = f"{year + 1}-01-01T00:00:00Z"
@@ -94,6 +114,40 @@ def annual_query(years):
             }}'''
         )
     return "query($login: String!) { user(login: $login) { " + " ".join(fields) + " } }"
+
+
+def parse_rolling_stats(data, start, end):
+    calendar = data["contributionCalendar"]
+    month_values = {}
+    labels = {}
+    cursor = date(start.year, start.month, 1)
+    last_month = date(end.year, end.month, 1)
+    while cursor <= last_month:
+        key = cursor.strftime("%Y-%m")
+        month_values[key] = 0
+        if cursor.month == start.month and cursor.year == start.year:
+            labels[key] = f"{MONTHS[cursor.month - 1]} '{cursor.year % 100:02d}"
+        elif cursor.month == end.month and cursor.year == end.year:
+            labels[key] = f"{MONTHS[cursor.month - 1]} '{cursor.year % 100:02d}"
+        else:
+            labels[key] = MONTHS[cursor.month - 1]
+        cursor = date(cursor.year + (cursor.month == 12), cursor.month % 12 + 1, 1)
+
+    for week in calendar["weeks"]:
+        for day in week["contributionDays"]:
+            day_date = date.fromisoformat(day["date"])
+            if start <= day_date <= end:
+                month_values[day_date.strftime("%Y-%m")] += day["contributionCount"]
+    monthly = tuple((labels[key], value) for key, value in month_values.items())
+    if sum(value for _, value in monthly) != calendar["totalContributions"]:
+        raise RuntimeError("Rolling monthly contribution totals do not match GitHub's profile total")
+    return RollingStats(
+        start=start,
+        end=end,
+        commits=data["totalCommitContributions"],
+        contributions=calendar["totalContributions"],
+        monthly_contributions=monthly,
+    )
 
 
 def parse_annual_stats(year, data, include_monthly_detail):
@@ -140,16 +194,19 @@ def fetch_snapshot():
             break
         page += 1
 
-    current_year = date.today().year
+    today = date.today()
+    current_year = today.year
+    rolling_start = today - timedelta(days=365)
     years = range(current_year, max(2010, current_year - 2) - 1, -1)
-    raw = fetch_graphql(annual_query(years))
+    raw = fetch_graphql(annual_query(years, rolling_start, today))
+    rolling_stats = parse_rolling_stats(raw["rolling"], rolling_start, today)
     annual_stats = tuple(
         parse_annual_stats(year, raw[f"year{year}"], year == current_year)
         for year in years
         if raw[f"year{year}"]["contributionCalendar"]["totalContributions"] or year == current_year
     )
     ranked = tuple(sorted(languages.items(), key=lambda item: (-item[1], item[0].casefold(), item[0])))
-    return Snapshot(current_year, tuple(repos), ranked, annual_stats)
+    return Snapshot(current_year, tuple(repos), ranked, annual_stats, rolling_stats)
 
 
 def language_mix(snapshot):
@@ -167,11 +224,12 @@ def current_stats(snapshot):
 
 def render_svg(snapshot):
     current = current_stats(snapshot)
+    rolling = snapshot.rolling_stats
     mixes = language_mix(snapshot)
-    max_month = max(current.monthly_contributions, default=1) or 1
+    max_month = max((count for _, count in rolling.monthly_contributions), default=1) or 1
     month_bars = []
-    for index, (month, count) in enumerate(zip(MONTHS, current.monthly_contributions)):
-        x = 65 + index * 50
+    for index, (month, count) in enumerate(rolling.monthly_contributions):
+        x = 68 + index * 46
         height = round(70 * count / max_month)
         y = 329 - height
         fill = "#294e84" if count == max_month else "#4a68a0"
@@ -180,7 +238,7 @@ def render_svg(snapshot):
             f'      <rect x="{x}" y="259" width="22" height="70" rx="2" class="track"/>\n'
             f'      <rect x="{x}" y="{y}" width="22" height="{height}" rx="2" fill="{fill}" '
             f'class="month-bar" style="animation-delay:{index * 32}ms"/>\n'
-            f'      <text x="{x + 11}" y="350" text-anchor="middle" class="month-label">{month}</text>\n'
+            f'      <text x="{x + 11}" y="350" text-anchor="middle" class="month-label">{escape(month)}</text>\n'
             f'    </g>'
         )
 
@@ -199,17 +257,16 @@ def render_svg(snapshot):
         language_rows.append('    <text x="54" y="424" class="language">No language data available.</text>')
 
     languages_description = ", ".join(f"{name} {percent:.1f}%" for name, percent in mixes)
-    monthly_description = ", ".join(
-        f"{month}: {count}" for month, count in zip(MONTHS, current.monthly_contributions)
-    )
+    monthly_description = ", ".join(f"{month}: {count}" for month, count in rolling.monthly_contributions)
     description = (
-        f"{current.year}: {current.commits} GitHub-credited commit contributions and "
-        f"{current.contributions} total GitHub contributions. Monthly contributions: {monthly_description}. "
+        f"{current.year} calendar-year commits: {current.commits}. "
+        f"Total GitHub contributions in the rolling last 365 days: {rolling.contributions}. "
+        f"Monthly contributions in that rolling period: {monthly_description}. "
         f"{len(snapshot.repositories)} public repositories, {len(snapshot.languages)} detected languages. "
         f"Language bytes: {languages_description or 'unavailable'}."
     )
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 584" width="720" height="584" role="img" aria-labelledby="title description">
-  <title id="title">GitHub activity for {current.year}</title>
+  <title id="title">GitHub activity, last 12 months</title>
   <desc id="description">{escape(description)}</desc>
   <style>
     .heading {{ font: 34px Georgia, serif; letter-spacing: -.5px; fill: #fbf7ea }}
@@ -251,18 +308,18 @@ def render_svg(snapshot):
   <rect x=".5" y=".5" width="719" height="583" rx="14" fill="#3d588c"/>
   <path d="M 21 18 V 566" stroke="#d5e4f8" stroke-width="1.5" stroke-dasharray="3 5" opacity=".68"/>
   <text x="48" y="52" class="heading">One record at a time.</text>
-  <text x="670" y="49" text-anchor="end" class="eyebrow" style="fill:#d5e4f8">ANNUAL FIELD NOTE</text>
+  <text x="670" y="49" text-anchor="end" class="eyebrow" style="fill:#d5e4f8">PROFILE ACTIVITY</text>
   <path d="M 32 78 H 660 L 688 106 V 566 H 32 Z" fill="#f9f5e8"/>
   <path d="M 660 78 V 106 H 688 Z" fill="#e3d9bd"/>
-  <text x="54" y="108" class="eyebrow" style="fill:#9b3a2b">YEAR IN REVIEW · {current.year}</text>
+  <text x="54" y="108" class="eyebrow" style="fill:#9b3a2b">ROLLING WINDOW · {rolling.start.strftime('%d %b %Y')} — {rolling.end.strftime('%d %b %Y')}</text>
   <text x="54" y="174" class="hero-count">{current.commits:,}</text>
-  <text x="176" y="143" class="metric-label">COMMIT CONTRIBUTIONS</text>
-  <text x="176" y="170" class="detail">credited across public repositories</text>
-  <text x="657" y="145" text-anchor="end" class="secondary-count">{current.contributions:,}</text>
-  <text x="657" y="170" text-anchor="end" class="metric-label">TOTAL CONTRIBUTIONS</text>
+  <text x="176" y="143" class="metric-label">COMMIT CONTRIBUTIONS · {current.year}</text>
+  <text x="176" y="170" class="detail">calendar year</text>
+  <text x="657" y="145" text-anchor="end" class="secondary-count">{rolling.contributions:,}</text>
+  <text x="657" y="170" text-anchor="end" class="metric-label">TOTAL CONTRIBUTIONS · LAST 12 MONTHS</text>
   <text x="54" y="198" class="detail">{len(snapshot.repositories)} public repos · {len(snapshot.languages)} languages detected</text>
   <line x1="54" y1="211" x2="657" y2="211" stroke="#b9ad90"/>
-  <text x="54" y="237" class="eyebrow">CONTRIBUTIONS BY MONTH</text>
+  <text x="54" y="237" class="eyebrow">CONTRIBUTIONS BY MONTH · LAST 12 MONTHS</text>
 {chr(10).join(month_bars)}
   <line x1="54" y1="370" x2="657" y2="370" stroke="#b9ad90"/>
   <text x="54" y="395" class="eyebrow">LANGUAGE MIX · BY REPOSITORY BYTES</text>
@@ -278,22 +335,27 @@ def year_link(year):
 
 def render_details(snapshot):
     current = current_stats(snapshot)
+    rolling = snapshot.rolling_stats
     stars = sum(repo.stars for repo in snapshot.repositories)
     mix = ", ".join(f"{name} {percent:.1f}%" for name, percent in language_mix(snapshot))
-    annual_rows = ["| Year | Commit contributions | Total contributions |", "|---:|---:|---:|"]
+    annual_rows = ["| Calendar year | Commit contributions | Total contributions |", "|---:|---:|---:|"]
     annual_rows.extend(
         f"| [{item.year}]({year_link(item.year)}) | {item.commits:,} | {item.contributions:,} |"
         for item in snapshot.annual_stats
     )
     monthly = " · ".join(
-        f"{month} {count}" for month, count in zip(MONTHS, current.monthly_contributions)
+        f"{month} {count}" for month, count in rolling.monthly_contributions
     )
     lines = [
-        "**By year**",
+        "**By calendar year**",
         "",
         *annual_rows,
         "",
-        f"**{current.year} contributions by month:** {monthly}",
+        f"**Total contributions in the last 12 months:** {rolling.contributions:,} · {rolling.start.isoformat()} to {rolling.end.isoformat()}.",
+        "",
+        f"**Last 12 months by month:** {monthly}",
+        "",
+        f"The banner's rolling total matches GitHub's profile label, 'contributions in the last year.' The table above uses calendar years, so the 2026 total can differ.",
         "",
         f"**Most commit contributions in {current.year}**",
         "",
