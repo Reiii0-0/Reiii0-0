@@ -4,26 +4,41 @@
 
 [Explore arrete.me](https://arrete.me/) · [Read field notes](https://arrete.me/writing/) · [About me](https://arrete.me/about/)
 
-## GitHub activity
+## Activity by year
 
-<a href="https://github.com/Reiii0-0?tab=repositories">
-  <img src="./assets/stats-card.svg?v=65966fbdb7bb" alt="Public GitHub activity and language mix. Browse Rei's public repositories." width="640" />
+<a href="https://github.com/Reiii0-0?tab=overview">
+  <img src="./assets/stats-card.svg?v=6513f72064ea" alt="Annual GitHub commit contributions, total contributions, monthly activity, and language mix. Expand the details for exact values." width="720" />
 </a>
 
 <details>
-<summary>Open statistics and recent repositories</summary>
+<summary>Explore yearly totals, monthly contributions, and repositories</summary>
 
 <!-- public-stats:start -->
 
-- **Public commits authored:** [148](https://github.com/search?q=author%3AReiii0-0+is%3Apublic&type=commits)
-- **Public repositories:** 10
-- **Stars received across public repositories:** 0
-- **Languages detected:** 12
-- **Share of detected bytes:** Jupyter Notebook 74.1%, Python 12.4%, TypeScript 8.0%, TeX 2.4%, Other languages 3.1%
+**By year**
 
-The commit count comes from GitHub Search and includes indexed commits authored by Rei on default branches of public repositories, including work in other accounts.
+| Year | Commit contributions | Total contributions |
+|---:|---:|---:|
+| [2026](https://github.com/Reiii0-0?tab=overview&from=2026-01-01&to=2026-12-31) | 291 | 452 |
+| [2025](https://github.com/Reiii0-0?tab=overview&from=2025-01-01&to=2025-12-31) | 2 | 137 |
+| [2024](https://github.com/Reiii0-0?tab=overview&from=2024-01-01&to=2024-12-31) | 0 | 1 |
 
-GitHub reports these bytes for public repositories owned by this account, including forks. Percentages are rounded to one decimal place.
+**2026 contributions by month:** Jan 37 · Feb 7 · Mar 3 · Apr 34 · May 123 · Jun 30 · Jul 6 · Aug 26 · Sep 23 · Oct 100 · Nov 31 · Dec 32
+
+**Most commit contributions in 2026**
+
+- [Reiii0-0/VeritasEquilibrium](https://github.com/Reiii0-0/VeritasEquilibrium) · 67 commits
+- [Reiii0-0/MarketPulseAI](https://github.com/Reiii0-0/MarketPulseAI) · 65 commits
+- [Reiii0-0/AlphaIDX](https://github.com/Reiii0-0/AlphaIDX) · 51 commits
+- [Reiii0-0/MNIST-ADM](https://github.com/Reiii0-0/MNIST-ADM) · 27 commits
+- [Brave110705/KI-Tugas-ETS](https://github.com/Brave110705/KI-Tugas-ETS) · 20 commits
+
+**Public profile:** 10 repositories · 0 stars received · 12 languages.
+**Language share by bytes:** Jupyter Notebook 74.1%, Python 12.4%, TypeScript 8.0%, TeX 2.4%, Other languages 3.1%
+
+Commit figures use GitHub's yearly contribution data and may include commits credited through co-authorship. Total contributions follow GitHub's profile calendar and can include private or restricted activity; they are not all commits. Monthly bars count all contribution types.
+
+Language bytes come from public repositories owned by this account, including forks. Percentages are rounded to one decimal place.
 
 **Recently pushed**
 
@@ -34,6 +49,12 @@ GitHub reports these bytes for public repositories owned by this account, includ
 <!-- public-stats:end -->
 
 </details>
+
+## What I work on
+
+- **Data foundations:** build pipelines that validate records before they become features.
+- **Risk and decision systems:** make credit scores and portfolio tradeoffs easier to inspect.
+- **Applied tools:** connect quantitative methods to clear, testable outputs.
 
 ## Selected work
 
