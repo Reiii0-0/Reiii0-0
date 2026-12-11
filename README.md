@@ -57,7 +57,7 @@ Calendar-year and rolling-year totals cover different date ranges.
 
 **Public profile:** 10 repositories · 0 stars received · 12 languages.
 
-**Language share by bytes:** Jupyter Notebook 74.0%, Python 12.5%, TypeScript 8.0%, TeX 2.4%, Other languages 3.1%
+**Language share by bytes:** Jupyter Notebook 74.1%, Python 12.5%, TypeScript 8.0%, TeX 2.4%, Other languages 3.1%
 
 Commit totals use GitHub's yearly contribution data and may include co-authored commits. Total and monthly counts follow GitHub's profile calendar and include contribution types beyond commits.
 
