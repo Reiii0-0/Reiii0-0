@@ -7,7 +7,7 @@
 ## Activity archive
 
 <a href="https://github.com/Reiii0-0?tab=overview">
-  <img src="./assets/stats-card.svg?v=261d9b8988f8" alt="310 commit contributions in 2026, and 479 total contributions from 2025-12-12 through 2026-12-12. Monthly contribution chart." width="720" />
+  <img src="./assets/stats-card.svg?v=b113f9cf0c34" alt="310 commit contributions in 2026, and 472 total contributions from 2025-12-13 through 2026-12-13. Monthly contribution chart." width="720" />
 </a>
 
 <sub>Updated daily by GitHub Actions. Open the ledger for yearly totals, repositories, and language mix.</sub>
@@ -25,13 +25,13 @@
 | [2025](https://github.com/Reiii0-0?tab=overview&from=2025-01-01&to=2025-12-31) | 2 | 137 |
 | [2024](https://github.com/Reiii0-0?tab=overview&from=2024-01-01&to=2024-12-31) | 0 | 1 |
 
-**Rolling 12-month total:** 479 · 2025-12-12 to 2026-12-12.
+**Rolling 12-month total:** 472 · 2025-12-13 to 2026-12-13.
 
 **Monthly contributions**
 
 | Month | Contributions |
 |:--|--:|
-| Dec '25 | 7 |
+| Dec '25 | 0 |
 | Jan | 37 |
 | Feb | 7 |
 | Mar | 3 |
