@@ -12,7 +12,7 @@
   <img src="./assets/stats-card.svg?v=594a172ee9a1" alt="313 commit contributions in 2026, and 483 total contributions from 2025-12-16 through 2026-12-16. Monthly contribution chart." width="720" />
 </a>
 
-<sub>Updated daily by GitHub Actions. Open the ledger for yearly totals, repositories, and language mix.</sub>
+<sub>Refresh scheduled every 5 minutes via GitHub Actions. Open the ledger for yearly totals, repositories, and language mix.</sub>
 
 <details>
 <summary>Open the contribution ledger</summary>

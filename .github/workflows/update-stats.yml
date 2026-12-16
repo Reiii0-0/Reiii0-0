@@ -2,7 +2,7 @@ name: Update GitHub activity card
 
 on:
   schedule:
-    - cron: '23 1 * * *'
+    - cron: '*/5 * * * *'
   workflow_dispatch:
 
 permissions:
