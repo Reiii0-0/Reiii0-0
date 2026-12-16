@@ -103,8 +103,8 @@ def update(activity):
     readme_path = ROOT / "README.md"
     readme = readme_path.read_text(encoding="utf-8")
     readme, images = re.subn(
-        r'\./assets/stats-card\.svg(?:\?v=[^"]+)?',
-        f"./assets/stats-card.svg?v={cache_key}",
+        r'https://raw\.githubusercontent\.com/Reiii0-0/Reiii0-0/main/assets/stats-card\.svg(?:\?v=[^"]+)?',
+        f"https://raw.githubusercontent.com/Reiii0-0/Reiii0-0/main/assets/stats-card.svg?v={cache_key}",
         readme,
     )
     readme, alts = re.subn(
