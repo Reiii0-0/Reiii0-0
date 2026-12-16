@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 830" width="720" height="830" role="img" aria-labelledby="title description">
   <title id="title">Rei's GitHub activity archive</title>
-  <desc id="description">2026 calendar-year commit contributions: 319. Total contributions in the rolling 12-month window: 493, from 2025-12-16 through 2026-12-16. Monthly contribution totals: Dec &#x27;25: 0, Jan: 37, Feb: 7, Mar: 3, Apr: 34, May: 123, Jun: 30, Jul: 6, Aug: 26, Sep: 24, Oct: 99, Nov: 34, Dec &#x27;26: 70. Programming languages by code lines across 10 public, non-fork repositories: Python 56.3%, TypeScript 35.2%, JavaScript 5.0%, SQL 1.9%, Shell 1.6%.</desc>
+  <desc id="description">2026 calendar-year commit contributions: 319. Total contributions in the rolling 12-month window: 494, from 2025-12-16 through 2026-12-16. Monthly contribution totals: Dec &#x27;25: 0, Jan: 37, Feb: 7, Mar: 3, Apr: 34, May: 123, Jun: 30, Jul: 6, Aug: 26, Sep: 24, Oct: 99, Nov: 34, Dec &#x27;26: 71. Programming languages by code lines across 10 public, non-fork repositories: Python 56.3%, TypeScript 35.2%, JavaScript 5.0%, SQL 1.9%, Shell 1.6%.</desc>
   <style>
     @font-face {
       font-family: 'Plus Jakarta Sans';
@@ -50,7 +50,7 @@
   <text x="42" y="176" class="metric-label">Commit contributions</text>
   <text x="42" y="206" class="metric-detail">2026 calendar year</text>
   <line x1="360" y1="100" x2="360" y2="206" stroke="#d8cfb9"/>
-  <text x="382" y="130" class="count">493</text>
+  <text x="382" y="130" class="count">494</text>
   <text x="382" y="176" class="metric-label">Total contributions</text>
   <text x="382" y="206" class="metric-detail">Rolling 12 months</text>
   <line x1="42" y1="223" x2="678" y2="223" stroke="#b9ad90"/>
@@ -127,10 +127,10 @@
       <text x="610" y="334" text-anchor="middle" class="month-count">34</text>
       <text x="610" y="391" text-anchor="middle" class="month-label">Nov</text>
     </g>
-    <g class="month"><title>Dec '26: 70 contributions</title>
+    <g class="month"><title>Dec '26: 71 contributions</title>
       <rect x="649" y="293" width="22" height="68" rx="2" class="track"/>
       <rect x="649" y="322" width="22" height="39" rx="2" fill="#4a68a0" class="month-bar" style="animation-delay:384ms"/>
-      <text x="660" y="314" text-anchor="middle" class="month-count">70</text>
+      <text x="660" y="314" text-anchor="middle" class="month-count">71</text>
       <text x="660" y="391" text-anchor="middle" class="month-label">Dec</text>
     </g>
   <line x1="42" y1="361" x2="678" y2="361" stroke="#b9ad90"/>
