@@ -9,7 +9,7 @@
 ## Activity archive
 
 <a href="https://github.com/Reiii0-0?tab=overview">
-  <img src="./assets/stats-card.svg?v=5f4a6e8ce6a0" alt="312 commit contributions in 2026, and 480 total contributions from 2025-12-16 through 2026-12-16. Monthly contribution chart." width="720" />
+  <img src="./assets/stats-card.svg?v=594a172ee9a1" alt="313 commit contributions in 2026, and 483 total contributions from 2025-12-16 through 2026-12-16. Monthly contribution chart." width="720" />
 </a>
 
 <sub>Updated daily by GitHub Actions. Open the ledger for yearly totals, repositories, and language mix.</sub>
@@ -23,11 +23,11 @@
 
 | Calendar year | Commit contributions | Total contributions |
 |---:|---:|---:|
-| [2026](https://github.com/Reiii0-0?tab=overview&from=2026-01-01&to=2026-12-31) | 312 | 480 |
+| [2026](https://github.com/Reiii0-0?tab=overview&from=2026-01-01&to=2026-12-31) | 313 | 483 |
 | [2025](https://github.com/Reiii0-0?tab=overview&from=2025-01-01&to=2025-12-31) | 2 | 137 |
 | [2024](https://github.com/Reiii0-0?tab=overview&from=2024-01-01&to=2024-12-31) | 0 | 1 |
 
-**Rolling 12-month total:** 480 · 2025-12-16 to 2026-12-16.
+**Rolling 12-month total:** 483 · 2025-12-16 to 2026-12-16.
 
 **Monthly contributions**
 
@@ -45,7 +45,7 @@
 | Sep | 24 |
 | Oct | 99 |
 | Nov | 34 |
-| Dec '26 | 57 |
+| Dec '26 | 60 |
 
 Calendar-year and rolling-year totals cover different date ranges.
 
@@ -57,9 +57,9 @@ Calendar-year and rolling-year totals cover different date ranges.
 - [Reiii0-0/MNIST-ADM](https://github.com/Reiii0-0/MNIST-ADM) · 27 commits
 - [Brave110705/KI-Tugas-ETS](https://github.com/Brave110705/KI-Tugas-ETS) · 20 commits
 
-**Public profile:** 12 repositories · 0 stars received · 14 languages.
+**Public profile:** 13 repositories · 0 stars received · 16 languages.
 
-**Language share by bytes:** Jupyter Notebook 70.6%, Python 14.9%, TypeScript 8.0%, TeX 2.3%, Other languages 4.3%
+**Language share by bytes:** Jupyter Notebook 46.4%, TypeScript 34.2%, Python 9.8%, Svelte 5.2%, Other languages 4.5%
 
 Commit totals use GitHub's yearly contribution data and may include co-authored commits. Total and monthly counts follow GitHub's profile calendar and include contribution types beyond commits.
 
@@ -67,9 +67,9 @@ Language bytes come from public repositories owned by this account, including fo
 
 **Recently pushed**
 
+- [`evidence`](https://github.com/Reiii0-0/evidence) · 2026-12-16
 - [`investment_data`](https://github.com/Reiii0-0/investment_data) · 2026-12-16
 - [`ani-cli`](https://github.com/Reiii0-0/ani-cli) · 2026-12-16
-- [`Model-Rumah-Gadang`](https://github.com/Reiii0-0/Model-Rumah-Gadang) · 2026-12-15
 
 <!-- public-stats:end -->
 
