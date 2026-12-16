@@ -1,6 +1,8 @@
 # Hi, I'm Rei.
 
-I study Computer Science at ITS. I build data pipelines, dig through datasets, and test machine learning and quantitative models. I check for duplicates. Then I check for duplicates.
+I study Computer Science at ITS. Somehow, “let me check the data” keeps turning into a pipeline, three plots, and a notebook about credit risk.
+
+I test machine learning and quant models. My favorite market signal is a backtest that survives transaction costs.
 
 *I use Arch btw.*
 
