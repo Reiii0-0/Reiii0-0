@@ -1,6 +1,6 @@
 # Hi, I'm Rei.
 
-I study Computer Science at ITS. I build data pipelines, analyze data, and explore machine learning and quantitative models. My favorite debugging tool is checking for duplicates twice.
+I study Computer Science at ITS. I build data pipelines, dig through datasets, and test machine learning and quantitative models. I check for duplicates. Then I check for duplicates.
 
 *I use Arch btw.*
 
