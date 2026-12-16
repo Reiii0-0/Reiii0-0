@@ -1,6 +1,6 @@
 # Hi, I'm Rei.
 
-I study Computer Science at ITS. I build data pipelines, analyze patterns, and develop models for data science and quantitative research. Yes, I check for duplicates twice.
+I study Computer Science at ITS. I build data pipelines, analyze data, and explore machine learning and quantitative models. My favorite debugging tool is checking for duplicates twice.
 
 *I use Arch btw.*
 
