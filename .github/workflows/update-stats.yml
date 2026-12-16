@@ -22,7 +22,7 @@ jobs:
       - name: Refresh public stats
         env:
           GH_USERNAME: ${{ github.repository_owner }}
-          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ secrets.GH_STATS_TOKEN || github.token }}
         run: python3 scripts/update_stats.py
 
       - name: Publish updated card and text when changed
