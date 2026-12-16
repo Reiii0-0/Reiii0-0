@@ -161,16 +161,16 @@ def render_svg(activity):
     for index, (month, count) in enumerate(activity.monthly_contributions):
         x = 49 + index * 48
         height = max(2, round(68 * count / max_month)) if count else 0
-        y = 338 - height
+        y = 361 - height
         label = month.replace("'", "’")
         fill = "#9b3a2b" if count == max_month else "#4a68a0"
         month_bars.append(
             f'    <g class="month"><title>{month}: {count} contributions</title>\n'
-            f'      <rect x="{x}" y="270" width="22" height="68" rx="2" class="track"/>\n'
+            f'      <rect x="{x}" y="293" width="22" height="68" rx="2" class="track"/>\n'
             f'      <rect x="{x}" y="{y}" width="22" height="{height}" rx="2" fill="{fill}" '
             f'class="month-bar" style="animation-delay:{index * 32}ms"/>\n'
-            f'      <text x="{x + 11}" y="{max(258, y - 8)}" text-anchor="middle" class="month-count">{count}</text>\n'
-            f'      <text x="{x + 11}" y="366" text-anchor="middle" class="month-label">{escape(label)}</text>\n'
+            f'      <text x="{x + 11}" y="{y - 8}" text-anchor="middle" class="month-count">{count}</text>\n'
+            f'      <text x="{x + 11}" y="391" text-anchor="middle" class="month-label">{escape(label)}</text>\n'
             f'    </g>'
         )
 
@@ -179,14 +179,14 @@ def render_svg(activity):
         (language.name for language in activity.languages if language.name != "Other"), None
     )
     for index, language in enumerate(activity.languages):
-        y = 499 + index * 38
-        width = max(2, round(390 * language.share / 100))
+        y = 534 + index * 52
+        width = max(2, round(636 * language.share / 100))
         color = "#9b3a2b" if language.name == leading_language else "#4a68a0"
         language_rows.append(
             '    <g class="language-row">\n'
             f'      <text x="42" y="{y}" class="language-name">{escape(language.name)}</text>\n'
-            f'      <rect x="190" y="{y + 20}" width="390" height="8" rx="2" class="language-track"/>\n'
-            f'      <rect x="190" y="{y + 20}" width="{width}" height="8" rx="2" fill="{color}" '
+            f'      <rect x="42" y="{y + 12}" width="636" height="8" rx="2" class="language-track"/>\n'
+            f'      <rect x="42" y="{y + 12}" width="{width}" height="8" rx="2" fill="{color}" '
             f'class="language-bar" style="animation-delay:{1040 + index * 48}ms"/>\n'
             f'      <text x="678" y="{y}" text-anchor="end" class="language-share">{language.code_lines:,} · {language.share:.1f}%</text>\n'
             '    </g>'
@@ -194,7 +194,7 @@ def render_svg(activity):
 
     if not language_rows:
         language_rows.append(
-            '    <text x="42" y="513" class="footnote">No programming language code found in public repositories.</text>'
+            '    <text x="42" y="522" class="footnote">No programming language code found in public repositories.</text>'
         )
 
     monthly_description = ", ".join(
@@ -208,22 +208,22 @@ def render_svg(activity):
         f"Programming languages by code lines across {activity.repository_count} public, non-fork repositories: "
         f"{describe_languages(activity.languages)}."
     )
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 790" width="720" height="790" role="img" aria-labelledby="title description">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 830" width="720" height="830" role="img" aria-labelledby="title description">
   <title id="title">Rei's GitHub activity archive</title>
   <desc id="description">{escape(description)}</desc>
   <style>
-    .heading {{ font: 34px Georgia, serif; letter-spacing: -.6px; fill: #1d3a63 }}
-    .period {{ font: italic 15px Georgia, serif; fill: #3d5c86 }}
-    .count {{ font: 700 48px Georgia, serif; fill: #294e84; font-variant-numeric: lining-nums tabular-nums }}
-    .metric-label {{ font: 600 16px system-ui, sans-serif; fill: #1d3a63 }}
-    .metric-detail {{ font: 14px system-ui, sans-serif; fill: #3d5c86 }}
-    .chart-heading {{ font: italic 22px Georgia, serif; fill: #1d3a63 }}
-    .month-label {{ font: 12px system-ui, sans-serif; fill: #1d3a63 }}
-    .month-count {{ font: 12px ui-monospace, monospace; fill: #1d3a63; font-variant-numeric: tabular-nums }}
-    .language-name {{ font: 17px system-ui, sans-serif; fill: #1d3a63 }}
-    .language-share {{ font: 16px ui-monospace, monospace; fill: #1d3a63; font-variant-numeric: tabular-nums }}
-    .language-meta {{ font: 14px system-ui, sans-serif; fill: #3d5c86 }}
-    .footnote {{ font: 13px system-ui, sans-serif; fill: #3d5c86 }}
+    .heading {{ font: 42px Georgia, serif; letter-spacing: -.6px; fill: #1d3a63 }}
+    .period {{ font: italic 20px Georgia, serif; fill: #3d5c86 }}
+    .count {{ font: 700 56px Georgia, serif; fill: #294e84; font-variant-numeric: lining-nums tabular-nums }}
+    .metric-label {{ font: 600 24px system-ui, sans-serif; fill: #1d3a63 }}
+    .metric-detail {{ font: 20px system-ui, sans-serif; fill: #3d5c86 }}
+    .chart-heading {{ font: italic 30px Georgia, serif; fill: #1d3a63 }}
+    .month-label {{ font: 17px system-ui, sans-serif; fill: #1d3a63 }}
+    .month-count {{ font: 18px ui-monospace, monospace; fill: #1d3a63; font-variant-numeric: tabular-nums }}
+    .language-name {{ font: 28px system-ui, sans-serif; fill: #1d3a63 }}
+    .language-share {{ font: 25px ui-monospace, monospace; fill: #1d3a63; font-variant-numeric: tabular-nums }}
+    .language-meta {{ font: 20px system-ui, sans-serif; fill: #3d5c86 }}
+    .footnote {{ font: 20px system-ui, sans-serif; fill: #3d5c86 }}
     .track, .language-track {{ fill: #e3d9bd }}
     @media (prefers-reduced-motion: no-preference) {{
       .month-bar {{
@@ -245,43 +245,29 @@ def render_svg(activity):
         to {{ transform: scaleX(1); opacity: 1 }}
       }}
     }}
-    @media (max-width: 560px) {{
-      .heading {{ font-size: 42px }}
-      .period {{ font-size: 18px }}
-      .metric-label {{ font-size: 19px }}
-      .metric-detail {{ font-size: 17px }}
-      .chart-heading {{ font-size: 26px }}
-      .month-label {{ font-size: 14px }}
-      .month-count {{ font-size: 16px }}
-      .language-name {{ font-size: 32px }}
-      .language-share {{ font-size: 30px }}
-      .language-meta {{ font-size: 24px }}
-      .footnote {{ font-size: 17px }}
-    }}
   </style>
-  <rect x=".5" y=".5" width="719" height="789" fill="#f9f5e8" stroke="#d8cfb9"/>
+  <rect x=".5" y=".5" width="719" height="829" fill="#f9f5e8" stroke="#d8cfb9"/>
   <line x1="32" y1="20" x2="688" y2="20" stroke="#4a68a0" stroke-width="2"/>
   <text x="42" y="59" class="heading">Activity archive</text>
   <text x="676" y="55" text-anchor="end" class="period">{activity.start.strftime('%d %b %Y')} to {activity.end.strftime('%d %b %Y')}</text>
   <line x1="42" y1="82" x2="678" y2="82" stroke="#b9ad90"/>
-  <text x="42" y="157" class="count">{activity.commits:,}</text>
-  <text x="158" y="132" class="metric-label">Commit contributions</text>
-  <text x="158" y="157" class="metric-detail">{activity.year} calendar year</text>
-  <line x1="352" y1="108" x2="352" y2="174" stroke="#d8cfb9"/>
-  <text x="380" y="157" class="count">{activity.contributions:,}</text>
-  <text x="509" y="132" class="metric-label">Total contributions</text>
-  <text x="509" y="157" class="metric-detail">Rolling 12 months</text>
-  <line x1="42" y1="192" x2="678" y2="192" stroke="#b9ad90"/>
-  <text x="42" y="226" class="chart-heading">Contributions by month</text>
-  <text x="678" y="224" text-anchor="end" class="metric-detail">First and last months are partial</text>
+  <text x="42" y="130" class="count">{activity.commits:,}</text>
+  <text x="42" y="176" class="metric-label">Commit contributions</text>
+  <text x="42" y="206" class="metric-detail">{activity.year} calendar year</text>
+  <line x1="352" y1="105" x2="352" y2="206" stroke="#d8cfb9"/>
+  <text x="380" y="130" class="count">{activity.contributions:,}</text>
+  <text x="380" y="176" class="metric-label">Total contributions</text>
+  <text x="380" y="206" class="metric-detail">Rolling 12 months</text>
+  <line x1="42" y1="223" x2="678" y2="223" stroke="#b9ad90"/>
+  <text x="42" y="253" class="chart-heading">Contributions by month</text>
 {chr(10).join(month_bars)}
-  <line x1="42" y1="385" x2="678" y2="385" stroke="#b9ad90"/>
-  <text x="42" y="411" class="footnote">Monthly totals follow GitHub's profile contribution calendar.</text>
-  <line x1="42" y1="435" x2="678" y2="435" stroke="#b9ad90"/>
-  <text x="42" y="469" class="chart-heading">Programming languages by code lines</text>
-  <text x="678" y="467" text-anchor="end" class="language-meta">{activity.repository_count} repos · LOC</text>
+  <line x1="42" y1="409" x2="678" y2="409" stroke="#b9ad90"/>
+  <text x="42" y="437" class="footnote">First and last months are partial.</text>
+  <line x1="42" y1="453" x2="678" y2="453" stroke="#b9ad90"/>
+  <text x="42" y="487" class="chart-heading">Languages by code lines</text>
+  <text x="678" y="487" text-anchor="end" class="language-meta">{activity.repository_count} repos · LOC</text>
 {chr(10).join(language_rows)}
-  <text x="42" y="752" class="footnote">Public, non-fork repositories · share of counted code lines.</text>
+  <text x="42" y="805" class="footnote">Public repositories, excluding forks.</text>
 </svg>
 """
 
