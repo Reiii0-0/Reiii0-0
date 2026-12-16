@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Refresh the animated activity card in the GitHub profile README."""
 
+from base64 import b64encode
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 from hashlib import sha256
@@ -208,22 +209,28 @@ def render_svg(activity):
         f"Programming languages by code lines across {activity.repository_count} public, non-fork repositories: "
         f"{describe_languages(activity.languages)}."
     )
+    font = b64encode((ROOT / "assets/fonts/plus-jakarta-sans-latin.woff2").read_bytes()).decode("ascii")
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 830" width="720" height="830" role="img" aria-labelledby="title description">
   <title id="title">Rei's GitHub activity archive</title>
   <desc id="description">{escape(description)}</desc>
   <style>
+    @font-face {{
+      font-family: 'Plus Jakarta Sans';
+      src: url(data:font/woff2;base64,{font}) format('woff2');
+      font-weight: 200 800;
+    }}
     .heading {{ font: 42px Georgia, serif; letter-spacing: -.6px; fill: #1d3a63 }}
     .period {{ font: italic 20px Georgia, serif; fill: #3d5c86 }}
-    .count {{ font: 700 56px Georgia, serif; fill: #294e84; font-variant-numeric: lining-nums tabular-nums }}
-    .metric-label {{ font: 600 24px system-ui, sans-serif; fill: #1d3a63 }}
-    .metric-detail {{ font: 20px system-ui, sans-serif; fill: #3d5c86 }}
+    .count {{ font: 700 56px 'Plus Jakarta Sans', system-ui, sans-serif; fill: #294e84; font-variant-numeric: lining-nums tabular-nums }}
+    .metric-label {{ font: 600 24px 'Plus Jakarta Sans', system-ui, sans-serif; fill: #1d3a63 }}
+    .metric-detail {{ font: 20px 'Plus Jakarta Sans', system-ui, sans-serif; fill: #3d5c86 }}
     .chart-heading {{ font: italic 30px Georgia, serif; fill: #1d3a63 }}
-    .month-label {{ font: 17px system-ui, sans-serif; fill: #1d3a63 }}
-    .month-count {{ font: 18px ui-monospace, monospace; fill: #1d3a63; font-variant-numeric: tabular-nums }}
-    .language-name {{ font: 28px system-ui, sans-serif; fill: #1d3a63 }}
-    .language-share {{ font: 25px ui-monospace, monospace; fill: #1d3a63; font-variant-numeric: tabular-nums }}
-    .language-meta {{ font: 20px system-ui, sans-serif; fill: #3d5c86 }}
-    .footnote {{ font: 20px system-ui, sans-serif; fill: #3d5c86 }}
+    .month-label {{ font: 17px 'Plus Jakarta Sans', system-ui, sans-serif; fill: #1d3a63 }}
+    .month-count {{ font: 18px 'Plus Jakarta Sans', system-ui, sans-serif; fill: #1d3a63; font-variant-numeric: tabular-nums }}
+    .language-name {{ font: 28px 'Plus Jakarta Sans', system-ui, sans-serif; fill: #1d3a63 }}
+    .language-share {{ font: 25px 'Plus Jakarta Sans', system-ui, sans-serif; fill: #1d3a63; font-variant-numeric: tabular-nums }}
+    .language-meta {{ font: 20px 'Plus Jakarta Sans', system-ui, sans-serif; fill: #3d5c86 }}
+    .footnote {{ font: 20px 'Plus Jakarta Sans', system-ui, sans-serif; fill: #3d5c86 }}
     .track, .language-track {{ fill: #e3d9bd }}
     @media (prefers-reduced-motion: no-preference) {{
       .month-bar {{
