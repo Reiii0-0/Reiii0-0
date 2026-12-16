@@ -57,6 +57,11 @@ jobs:
             before=$(sha256sum "$LOC_CACHE_PATH")
           fi
           python3 scripts/update_stats.py
+          {
+            echo '### Profile statistics'
+            echo
+            sed -n '/stats-card\.svg/s/.* alt="\([^"]*\)".*/\1/p' README.md
+          } >> "$GITHUB_STEP_SUMMARY"
           if [[ "$before" != "$(sha256sum "$LOC_CACHE_PATH")" ]]; then
             echo "cache-changed=true" >> "$GITHUB_OUTPUT"
           fi
