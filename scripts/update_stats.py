@@ -210,7 +210,7 @@ def render_svg(activity):
         f"{describe_languages(activity.languages)}."
     )
     font = b64encode((ROOT / "assets/fonts/plus-jakarta-sans-latin.woff2").read_bytes()).decode("ascii")
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 830" width="720" height="830" role="img" aria-labelledby="title description">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 850" width="720" height="850" role="img" aria-labelledby="title description">
   <title id="title">Rei's GitHub activity archive</title>
   <desc id="description">{escape(description)}</desc>
   <style>
@@ -253,18 +253,19 @@ def render_svg(activity):
       }}
     }}
   </style>
-  <rect x=".5" y=".5" width="719" height="829" fill="#f9f5e8" stroke="#d8cfb9"/>
+  <rect x=".5" y=".5" width="719" height="849" fill="#f9f5e8" stroke="#d8cfb9"/>
   <line x1="42" y1="20" x2="678" y2="20" stroke="#4a68a0" stroke-width="2"/>
   <text x="42" y="59" class="heading">Activity archive</text>
   <text x="678" y="59" text-anchor="end" class="period">{activity.start.strftime('%d %b %Y')} to {activity.end.strftime('%d %b %Y')}</text>
   <line x1="42" y1="82" x2="678" y2="82" stroke="#b9ad90"/>
-  <text x="42" y="130" class="count">{activity.commits:,}</text>
-  <text x="42" y="176" class="metric-label">Commit contributions</text>
-  <text x="42" y="206" class="metric-detail">{activity.year} calendar year</text>
-  <line x1="360" y1="100" x2="360" y2="206" stroke="#d8cfb9"/>
-  <text x="382" y="130" class="count">{activity.contributions:,}</text>
-  <text x="382" y="176" class="metric-label">Total contributions</text>
-  <text x="382" y="206" class="metric-detail">Rolling 12 months</text>
+  <text x="42" y="150" class="count">{activity.commits:,}</text>
+  <text x="42" y="195" class="metric-label">Commit contributions</text>
+  <text x="42" y="225" class="metric-detail">{activity.year} calendar year</text>
+  <line x1="360" y1="110" x2="360" y2="225" stroke="#d8cfb9"/>
+  <text x="382" y="150" class="count">{activity.contributions:,}</text>
+  <text x="382" y="195" class="metric-label">Total contributions</text>
+  <text x="382" y="225" class="metric-detail">Rolling 12 months</text>
+  <g transform="translate(0 20)">
   <line x1="42" y1="223" x2="678" y2="223" stroke="#b9ad90"/>
   <text x="42" y="253" class="chart-heading">Contributions by month</text>
 {chr(10).join(month_bars)}
@@ -277,6 +278,7 @@ def render_svg(activity):
 {chr(10).join(language_rows)}
   <line x1="42" y1="773" x2="678" y2="773" stroke="#b9ad90"/>
   <text x="42" y="805" class="footnote">Public repositories, excluding forks.</text>
+  </g>
 </svg>
 """
 
