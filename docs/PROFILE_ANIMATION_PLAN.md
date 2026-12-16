@@ -8,7 +8,7 @@ The language chart groups public, non-fork repositories owned by Rei. It shows t
 
 ## Data and research
 
-`scripts/update_stats.py` fetches the contribution snapshot and owned public repositories through GitHub GraphQL. It sums `LanguageEdge.size` for each language, then calculates the language shares from the combined byte total. Both repository and per-repository language connections paginate. Rounded shares use largest remainders so the displayed values total exactly 100.0 percent.
+`scripts/update_stats.py` fetches the contribution snapshot and owned public repositories through GitHub GraphQL. Date boundaries use UTC so local runs and GitHub Actions query the same window. It sums `LanguageEdge.size` for each language, then calculates the language shares from the combined byte total. Both repository and per-repository language connections paginate. Rounded shares use largest remainders so the displayed values total exactly 100.0 percent.
 
 GitHub defines `LanguageEdge.size` as code bytes and `LanguageConnection` as the repository language breakdown. [GitHub GraphQL repository reference](https://docs.github.com/en/graphql/reference/repos)
 

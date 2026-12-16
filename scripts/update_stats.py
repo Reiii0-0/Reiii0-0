@@ -2,7 +2,7 @@
 """Refresh the animated activity card in the GitHub profile README."""
 
 from dataclasses import dataclass
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from hashlib import sha256
 from html import escape
 import json
@@ -124,7 +124,7 @@ def summarize_languages(repositories):
 
 
 def fetch_activity():
-    today = date.today()
+    today = datetime.now(timezone.utc).date()
     year_start = today.replace(month=1, day=1)
     rolling_start = today - timedelta(days=365)
     repo_field = """
