@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="48" viewBox="0 0 480 48" role="img" aria-labelledby="title">
+  <title id="title">Machine learning: XGBoost, PyTorch</title>
+  <rect x=".5" y=".5" width="479" height="47" rx="12" fill="#f9f5e8" stroke="#d8cfb9"/>
+  <path d="M16 24h10" stroke="#9b3a2b" stroke-width="2" stroke-linecap="round"/>
+  <text x="36" y="31" font-family="Georgia, serif" font-size="21" fill="#1d3a63">Machine learning</text>
+  <rect x="210" y="11" width="82" height="26" rx="7" fill="#eee6d1"/>
+  <text x="251" y="30" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#1d3a63">XGBoost</text>
+  <rect x="300" y="11" width="78" height="26" rx="7" fill="#eee6d1"/>
+  <text x="339" y="30" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" fill="#1d3a63">PyTorch</text>
+</svg>

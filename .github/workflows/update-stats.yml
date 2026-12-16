@@ -1,9 +1,12 @@
 name: Update GitHub activity card
+run-name: ${{ github.event_name == 'repository_dispatch' && 'Update GitHub activity card (automatic fallback)' || 'Update GitHub activity card' }}
 
 on:
   schedule:
     - cron: '2/5 * * * *'
   workflow_dispatch:
+  repository_dispatch:
+    types: [profile-stats-timer]
 
 permissions:
   contents: write
