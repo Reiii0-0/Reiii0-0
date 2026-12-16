@@ -9,19 +9,17 @@ import json
 import os
 from pathlib import Path
 import re
+from tempfile import gettempdir
 from urllib.request import Request, urlopen
+
+from language_loc import LanguageStat, RepoSnapshot, collect_code_lines, summarize_languages
+
 
 USERNAME = os.environ.get("GH_USERNAME", "Reiii0-0")
 ROOT = Path(__file__).resolve().parent.parent
+LOC_CACHE = Path(os.environ.get("LOC_CACHE_PATH", Path(gettempdir()) / f"{USERNAME}-profile-loc.json"))
 GITHUB_API = "https://api.github.com"
 MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
-
-
-@dataclass(frozen=True)
-class LanguageStat:
-    name: str
-    size: int
-    share: float
 
 
 @dataclass(frozen=True)
@@ -45,10 +43,6 @@ def headers():
 
 
 def fetch_graphql(query, variables=None):
-    return fetch_graphql_data(query, variables).get("user")
-
-
-def fetch_graphql_data(query, variables=None):
     if not os.environ.get("GITHUB_TOKEN"):
         raise RuntimeError("GITHUB_TOKEN is required to fetch GitHub activity and language statistics")
     payload = json.dumps({"query": query, "variables": variables or {"login": USERNAME}}).encode("utf-8")
@@ -61,7 +55,7 @@ def fetch_graphql_data(query, variables=None):
     data = result.get("data")
     if not data:
         raise RuntimeError("GitHub returned no data for the requested query")
-    return data
+    return data["user"]
 
 
 def monthly_totals(calendar, start, end):
@@ -91,38 +85,6 @@ def monthly_totals(calendar, start, end):
     return monthly
 
 
-def summarize_languages(repositories):
-    sizes = {}
-    for repository in repositories:
-        for edge in repository["languages"]["edges"]:
-            name = edge["node"]["name"]
-            sizes[name] = sizes.get(name, 0) + edge["size"]
-
-    ranked = sorted(sizes.items(), key=lambda item: item[1], reverse=True)
-    total_size = sum(size for _, size in ranked)
-    if not total_size:
-        return ()
-
-    selected = ranked[:5]
-    if len(ranked) > 5:
-        selected.append(("Other", sum(size for _, size in ranked[5:])))
-    selected.sort(key=lambda item: item[1], reverse=True)
-
-    tenths = [size * 1000 // total_size for _, size in selected]
-    remainders = [size * 1000 % total_size for _, size in selected]
-    undistributed_tenths = 1000 - sum(tenths)
-    remainder_order = sorted(
-        range(len(selected)), key=lambda item: remainders[item], reverse=True
-    )
-    for index in remainder_order[:undistributed_tenths]:
-        tenths[index] += 1
-
-    return tuple(
-        LanguageStat(name=name, size=size, share=share_tenths / 10)
-        for (name, size), share_tenths in zip(selected, tenths)
-    )
-
-
 def fetch_activity():
     today = datetime.now(timezone.utc).date()
     year_start = today.replace(month=1, day=1)
@@ -132,10 +94,13 @@ def fetch_activity():
           totalCount
           pageInfo { hasNextPage endCursor }
           nodes {
+            id
             nameWithOwner
-            languages(first: 100) {
-              pageInfo { hasNextPage endCursor }
-              edges { size node { name } }
+            url
+            isEmpty
+            defaultBranchRef {
+              name
+              target { ... on Commit { oid tree { oid } } }
             }
           }
         }
@@ -171,30 +136,12 @@ def fetch_activity():
         repo_connection = page["repos"]
         repositories.extend(repo_connection["nodes"])
 
-    language_query = """
-    query($owner: String!, $name: String!, $cursor: String) {
-      repository(owner: $owner, name: $name) {
-        languages(first: 100, after: $cursor) {
-          pageInfo { hasNextPage endCursor }
-          edges { size node { name } }
-        }
-      }
-    }
-    """
-    for repository in repositories:
-        language_connection = repository["languages"]
-        while language_connection["pageInfo"]["hasNextPage"]:
-            owner, name = repository["nameWithOwner"].split("/", 1)
-            page = fetch_graphql_data(
-                language_query,
-                {
-                    "owner": owner,
-                    "name": name,
-                    "cursor": language_connection["pageInfo"]["endCursor"],
-                },
-            )
-            language_connection["edges"].extend(page["repository"]["languages"]["edges"])
-            language_connection["pageInfo"] = page["repository"]["languages"]["pageInfo"]
+    snapshots = [RepoSnapshot.from_graphql(repository) for repository in repositories]
+    repo_ids = {repo.repo_id for repo in snapshots}
+    if len(repo_ids) != len(snapshots) or len(snapshots) != result["repos"]["totalCount"]:
+        raise RuntimeError("Owned public repository inventory changed during pagination")
+    monthly = monthly_totals(calendar, rolling_start, today)
+    counts = collect_code_lines(snapshots, LOC_CACHE)
 
     return Activity(
         year=today.year,
@@ -202,9 +149,9 @@ def fetch_activity():
         contributions=calendar["totalContributions"],
         start=rolling_start,
         end=today,
-        monthly_contributions=monthly_totals(calendar, rolling_start, today),
-        repository_count=result["repos"]["totalCount"],
-        languages=summarize_languages(repositories),
+        monthly_contributions=monthly,
+        repository_count=len(snapshots),
+        languages=summarize_languages(counts),
     )
 
 
@@ -241,30 +188,25 @@ def render_svg(activity):
             f'      <rect x="190" y="{y + 20}" width="390" height="8" rx="2" class="language-track"/>\n'
             f'      <rect x="190" y="{y + 20}" width="{width}" height="8" rx="2" fill="{color}" '
             f'class="language-bar" style="animation-delay:{1040 + index * 48}ms"/>\n'
-            f'      <text x="678" y="{y}" text-anchor="end" class="language-share">{language.share:.1f}%</text>\n'
+            f'      <text x="678" y="{y}" text-anchor="end" class="language-share">{language.code_lines:,} · {language.share:.1f}%</text>\n'
             '    </g>'
         )
 
     if not language_rows:
         language_rows.append(
-            '    <text x="42" y="513" class="footnote">No language data found in public repositories.</text>'
+            '    <text x="42" y="513" class="footnote">No programming language code found in public repositories.</text>'
         )
 
     monthly_description = ", ".join(
         f"{month}: {count}" for month, count in activity.monthly_contributions
     )
-    language_description = ", ".join(
-        f"{language.name}: {language.share:.1f}%" for language in activity.languages
-    )
-    if not language_description:
-        language_description = "No language data found in public repositories"
     description = (
         f"{activity.year} calendar-year commit contributions: {activity.commits}. "
         f"Total contributions in the rolling 12-month window: {activity.contributions}, "
         f"from {activity.start.isoformat()} through {activity.end.isoformat()}. "
         f"Monthly contribution totals: {monthly_description}. "
-        f"Language share by code size across {activity.repository_count} public non-fork repositories: "
-        f"{language_description}."
+        f"Programming languages by code lines across {activity.repository_count} public, non-fork repositories: "
+        f"{describe_languages(activity.languages)}."
     )
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 790" width="720" height="790" role="img" aria-labelledby="title description">
   <title id="title">Rei's GitHub activity archive</title>
@@ -328,28 +270,30 @@ def render_svg(activity):
   <line x1="42" y1="385" x2="678" y2="385" stroke="#b9ad90"/>
   <text x="42" y="411" class="footnote">Monthly totals follow GitHub's profile contribution calendar.</text>
   <line x1="42" y1="435" x2="678" y2="435" stroke="#b9ad90"/>
-  <text x="42" y="469" class="chart-heading">Languages across my repos</text>
-  <text x="678" y="467" text-anchor="end" class="language-meta">{activity.repository_count} repos · bytes</text>
+  <text x="42" y="469" class="chart-heading">Programming languages by code lines</text>
+  <text x="678" y="467" text-anchor="end" class="language-meta">{activity.repository_count} repos · LOC</text>
 {chr(10).join(language_rows)}
-  <text x="42" y="752" class="footnote">Public, non-fork repositories · share by code size.</text>
+  <text x="42" y="752" class="footnote">Public, non-fork repositories · share of counted code lines.</text>
 </svg>
 """
+
+
+def describe_languages(languages):
+    return ", ".join(
+        f"{language.name} {language.code_lines:,} code lines ({language.share:.1f}%)"
+        for language in languages
+    ) or "No programming language code found"
 
 
 def update(activity):
     svg = render_svg(activity)
     cache_key = sha256(svg.encode()).hexdigest()[:12]
-    language_alt = ", ".join(
-        f"{language.name} {language.share:.1f}%" for language in activity.languages
-    )
-    if not language_alt:
-        language_alt = "No language data found"
     image_alt = (
         f"{activity.commits:,} commit contributions in {activity.year}. "
         f"{activity.contributions:,} total contributions in the past 12 months. "
-        f"Monthly contribution chart included. Language share by code size across "
+        f"Monthly contribution chart included. Programming languages by code lines across "
         f"{activity.repository_count} public, non-fork repositories: "
-        f"{language_alt}."
+        f"{describe_languages(activity.languages)}."
     )
     readme_path = ROOT / "README.md"
     readme = readme_path.read_text(encoding="utf-8")

@@ -9,5 +9,5 @@ I study Informatics Engineering at ITS and build data pipelines and credit risk 
 [Portfolio](https://arrete.me/) · [Field notes](https://arrete.me/writing/)
 
 <a href="https://github.com/Reiii0-0?tab=repositories">
-  <img src="https://raw.githubusercontent.com/Reiii0-0/Reiii0-0/main/assets/stats-card.svg?v=56546cb63873" alt="319 commit contributions in 2026. 493 total contributions in the past 12 months. Monthly contribution chart included. Language share by code size across 10 public, non-fork repositories: Jupyter Notebook 73.7%, Python 12.3%, TypeScript 8.3%, TeX 2.4%, Other 2.0%, JavaScript 1.3%." width="720" />
+  <img src="https://raw.githubusercontent.com/Reiii0-0/Reiii0-0/main/assets/stats-card.svg?v=c824abeade97" alt="319 commit contributions in 2026. 493 total contributions in the past 12 months. Monthly contribution chart included. Programming languages by code lines across 10 public, non-fork repositories: Python 46,410 code lines (56.2%), TypeScript 29,167 code lines (35.3%), JavaScript 4,136 code lines (5.0%), SQL 1,602 code lines (1.9%), Shell 1,330 code lines (1.6%)." width="720" />
 </a>

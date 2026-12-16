@@ -15,15 +15,55 @@ concurrency:
 jobs:
   update-stats:
     runs-on: ubuntu-latest
+    env:
+      TOKEI_VERSION: '15.0.0'
     steps:
       - name: Checkout profile repository
         uses: actions/checkout@v4
 
+      - name: Cache the Tokei binary
+        id: tokei
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/profile-tokei/bin/tokei
+          key: profile-tokei-${{ runner.os }}-${{ runner.arch }}-${{ env.TOKEI_VERSION }}
+
+      - name: Install pinned Tokei
+        if: steps.tokei.outputs.cache-hit != 'true'
+        run: cargo install tokei --version "=$TOKEI_VERSION" --locked --root "$RUNNER_TEMP/profile-tokei"
+
+      - name: Restore the latest code line counts
+        id: loc-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/profile-loc.json
+          key: profile-loc-${{ env.TOKEI_VERSION }}-${{ hashFiles('scripts/language_loc.py') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            profile-loc-${{ env.TOKEI_VERSION }}-${{ hashFiles('scripts/language_loc.py') }}-
+
       - name: Refresh public stats
+        id: refresh
         env:
           GH_USERNAME: ${{ github.repository_owner }}
           GITHUB_TOKEN: ${{ secrets.GH_STATS_TOKEN || github.token }}
-        run: python3 scripts/update_stats.py
+          TOKEI: ${{ runner.temp }}/profile-tokei/bin/tokei
+          LOC_CACHE_PATH: ${{ runner.temp }}/profile-loc.json
+        run: |
+          before=""
+          if [[ -f "$LOC_CACHE_PATH" ]]; then
+            before=$(sha256sum "$LOC_CACHE_PATH")
+          fi
+          python3 scripts/update_stats.py
+          if [[ "$before" != "$(sha256sum "$LOC_CACHE_PATH")" ]]; then
+            echo "cache-changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Save refreshed code line counts
+        if: steps.refresh.outputs.cache-changed == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/profile-loc.json
+          key: ${{ steps.loc-cache.outputs.cache-primary-key }}
 
       - name: Publish updated card and text when changed
         run: |
