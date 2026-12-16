@@ -160,10 +160,10 @@ def render_svg(activity):
     max_month = max((count for _, count in activity.monthly_contributions), default=1) or 1
     month_bars = []
     for index, (month, count) in enumerate(activity.monthly_contributions):
-        x = 49 + index * 48
+        x = 49 + index * 50
         height = max(2, round(68 * count / max_month)) if count else 0
         y = 361 - height
-        label = month.replace("'", "’")
+        label = month.split()[0]
         fill = "#9b3a2b" if count == max_month else "#4a68a0"
         month_bars.append(
             f'    <g class="month"><title>{month}: {count} contributions</title>\n'
@@ -189,7 +189,7 @@ def render_svg(activity):
             f'      <rect x="42" y="{y + 12}" width="636" height="8" rx="2" class="language-track"/>\n'
             f'      <rect x="42" y="{y + 12}" width="{width}" height="8" rx="2" fill="{color}" '
             f'class="language-bar" style="animation-delay:{1040 + index * 48}ms"/>\n'
-            f'      <text x="678" y="{y}" text-anchor="end" class="language-share">{language.code_lines:,} · {language.share:.1f}%</text>\n'
+            f'      <text x="678" y="{y}" text-anchor="end" class="language-share">{language.share:.1f}%</text>\n'
             '    </g>'
         )
 
@@ -254,26 +254,28 @@ def render_svg(activity):
     }}
   </style>
   <rect x=".5" y=".5" width="719" height="829" fill="#f9f5e8" stroke="#d8cfb9"/>
-  <line x1="32" y1="20" x2="688" y2="20" stroke="#4a68a0" stroke-width="2"/>
+  <line x1="42" y1="20" x2="678" y2="20" stroke="#4a68a0" stroke-width="2"/>
   <text x="42" y="59" class="heading">Activity archive</text>
-  <text x="676" y="55" text-anchor="end" class="period">{activity.start.strftime('%d %b %Y')} to {activity.end.strftime('%d %b %Y')}</text>
+  <text x="678" y="59" text-anchor="end" class="period">{activity.start.strftime('%d %b %Y')} to {activity.end.strftime('%d %b %Y')}</text>
   <line x1="42" y1="82" x2="678" y2="82" stroke="#b9ad90"/>
   <text x="42" y="130" class="count">{activity.commits:,}</text>
   <text x="42" y="176" class="metric-label">Commit contributions</text>
   <text x="42" y="206" class="metric-detail">{activity.year} calendar year</text>
-  <line x1="352" y1="105" x2="352" y2="206" stroke="#d8cfb9"/>
-  <text x="380" y="130" class="count">{activity.contributions:,}</text>
-  <text x="380" y="176" class="metric-label">Total contributions</text>
-  <text x="380" y="206" class="metric-detail">Rolling 12 months</text>
+  <line x1="360" y1="100" x2="360" y2="206" stroke="#d8cfb9"/>
+  <text x="382" y="130" class="count">{activity.contributions:,}</text>
+  <text x="382" y="176" class="metric-label">Total contributions</text>
+  <text x="382" y="206" class="metric-detail">Rolling 12 months</text>
   <line x1="42" y1="223" x2="678" y2="223" stroke="#b9ad90"/>
   <text x="42" y="253" class="chart-heading">Contributions by month</text>
 {chr(10).join(month_bars)}
+  <line x1="42" y1="361" x2="678" y2="361" stroke="#b9ad90"/>
   <line x1="42" y1="409" x2="678" y2="409" stroke="#b9ad90"/>
   <text x="42" y="437" class="footnote">First and last months are partial.</text>
   <line x1="42" y1="453" x2="678" y2="453" stroke="#b9ad90"/>
-  <text x="42" y="487" class="chart-heading">Languages by code lines</text>
+  <text x="42" y="487" class="chart-heading">Language share</text>
   <text x="678" y="487" text-anchor="end" class="language-meta">{activity.repository_count} repos · LOC</text>
 {chr(10).join(language_rows)}
+  <line x1="42" y1="773" x2="678" y2="773" stroke="#b9ad90"/>
   <text x="42" y="805" class="footnote">Public repositories, excluding forks.</text>
 </svg>
 """
@@ -281,7 +283,7 @@ def render_svg(activity):
 
 def describe_languages(languages):
     return ", ".join(
-        f"{language.name} {language.code_lines:,} code lines ({language.share:.1f}%)"
+        f"{language.name} {language.share:.1f}%"
         for language in languages
     ) or "No programming language code found"
 
