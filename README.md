@@ -13,5 +13,5 @@ I study Informatics Engineering at ITS and build data pipelines and credit risk 
 <img src="./assets/stack-web.svg" width="480" alt="Web: TypeScript, React" />
 
 <a href="https://github.com/Reiii0-0?tab=repositories">
-  <img src="https://raw.githubusercontent.com/Reiii0-0/Reiii0-0/main/assets/stats-card.svg?v=420bb23d2870" alt="319 commit contributions in 2026. 494 total contributions in the past 12 months. Monthly contribution chart included. Programming languages by code lines across 10 public, non-fork repositories: Python 56.3%, TypeScript 35.2%, JavaScript 5.0%, SQL 1.9%, Shell 1.6%." width="720" />
+  <img src="https://raw.githubusercontent.com/Reiii0-0/Reiii0-0/main/assets/stats-card.svg?v=5608647b9d6b" alt="319 commit contributions in 2026. 494 total contributions in the past 12 months. Monthly contribution chart included. Programming languages by code lines across 10 public, non-fork repositories: Python 56.3%, TypeScript 35.2%, JavaScript 5.0%, SQL 1.9%, Shell 1.6%." width="720" />
 </a>
