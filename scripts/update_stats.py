@@ -245,10 +245,18 @@ def render_svg(activity):
         to {{ transform: scaleX(1); opacity: 1 }}
       }}
     }}
-    @media (max-width: 460px) {{
+    @media (max-width: 560px) {{
+      .heading {{ font-size: 42px }}
+      .period {{ font-size: 18px }}
+      .metric-label {{ font-size: 19px }}
+      .metric-detail {{ font-size: 17px }}
+      .chart-heading {{ font-size: 26px }}
+      .month-label {{ font-size: 14px }}
+      .month-count {{ font-size: 16px }}
       .language-name {{ font-size: 32px }}
       .language-share {{ font-size: 30px }}
       .language-meta {{ font-size: 24px }}
+      .footnote {{ font-size: 17px }}
     }}
   </style>
   <rect x=".5" y=".5" width="719" height="789" fill="#f9f5e8" stroke="#d8cfb9"/>
