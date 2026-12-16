@@ -1,6 +1,6 @@
 # Hi, I'm Rei.
 
-I study Informatics Engineering at ITS and build data pipelines and credit risk models. Yes, I check for duplicates twice.
+I study Informatics Engineering at ITS. I build data pipelines, analyze patterns, and develop models for data science and quantitative research. Yes, I check for duplicates twice.
 
 *I use Arch btw.*
 
