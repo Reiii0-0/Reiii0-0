@@ -219,18 +219,18 @@ def render_svg(activity):
       src: url(data:font/woff2;base64,{font}) format('woff2');
       font-weight: 200 800;
     }}
-    .heading {{ font: 42px Georgia, serif; letter-spacing: -.6px; fill: #1d3a63 }}
-    .period {{ font: italic 20px Georgia, serif; fill: #3d5c86 }}
+    .heading {{ font: 700 36px 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -.6px; fill: #1d3a63 }}
+    .period {{ font: 700 17px 'Plus Jakarta Sans', system-ui, sans-serif; fill: #3d5c86 }}
     .count {{ font: 700 56px 'Plus Jakarta Sans', system-ui, sans-serif; fill: #294e84; font-variant-numeric: lining-nums tabular-nums }}
-    .metric-label {{ font: 600 24px 'Plus Jakarta Sans', system-ui, sans-serif; fill: #1d3a63 }}
-    .metric-detail {{ font: 20px 'Plus Jakarta Sans', system-ui, sans-serif; fill: #3d5c86 }}
-    .chart-heading {{ font: italic 30px Georgia, serif; fill: #1d3a63 }}
-    .month-label {{ font: 17px 'Plus Jakarta Sans', system-ui, sans-serif; fill: #1d3a63 }}
-    .month-count {{ font: 18px 'Plus Jakarta Sans', system-ui, sans-serif; fill: #1d3a63; font-variant-numeric: tabular-nums }}
-    .language-name {{ font: 28px 'Plus Jakarta Sans', system-ui, sans-serif; fill: #1d3a63 }}
-    .language-share {{ font: 25px 'Plus Jakarta Sans', system-ui, sans-serif; fill: #1d3a63; font-variant-numeric: tabular-nums }}
-    .language-meta {{ font: 20px 'Plus Jakarta Sans', system-ui, sans-serif; fill: #3d5c86 }}
-    .footnote {{ font: 20px 'Plus Jakarta Sans', system-ui, sans-serif; fill: #3d5c86 }}
+    .metric-label {{ font: 700 22px 'Plus Jakarta Sans', system-ui, sans-serif; fill: #1d3a63 }}
+    .metric-detail {{ font: 700 18px 'Plus Jakarta Sans', system-ui, sans-serif; fill: #3d5c86 }}
+    .chart-heading {{ font: 700 26px 'Plus Jakarta Sans', system-ui, sans-serif; fill: #1d3a63 }}
+    .month-label {{ font: 700 15px 'Plus Jakarta Sans', system-ui, sans-serif; fill: #1d3a63 }}
+    .month-count {{ font: 700 17px 'Plus Jakarta Sans', system-ui, sans-serif; fill: #1d3a63; font-variant-numeric: tabular-nums }}
+    .language-name {{ font: 700 26px 'Plus Jakarta Sans', system-ui, sans-serif; fill: #1d3a63 }}
+    .language-share {{ font: 700 24px 'Plus Jakarta Sans', system-ui, sans-serif; fill: #1d3a63; font-variant-numeric: tabular-nums }}
+    .language-meta {{ font: 700 18px 'Plus Jakarta Sans', system-ui, sans-serif; fill: #3d5c86 }}
+    .footnote {{ font: 700 18px 'Plus Jakarta Sans', system-ui, sans-serif; fill: #3d5c86 }}
     .track, .language-track {{ fill: #e3d9bd }}
     @media (prefers-reduced-motion: no-preference) {{
       .month-bar {{
