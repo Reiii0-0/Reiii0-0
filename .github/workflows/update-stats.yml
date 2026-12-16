@@ -19,11 +19,11 @@ jobs:
       TOKEI_VERSION: '15.0.0'
     steps:
       - name: Checkout profile repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Cache the Tokei binary
         id: tokei
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ${{ runner.temp }}/profile-tokei/bin/tokei
           key: profile-tokei-${{ runner.os }}-${{ runner.arch }}-${{ env.TOKEI_VERSION }}
@@ -34,7 +34,7 @@ jobs:
 
       - name: Restore the latest code line counts
         id: loc-cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: ${{ runner.temp }}/profile-loc.json
           key: profile-loc-${{ env.TOKEI_VERSION }}-${{ hashFiles('scripts/language_loc.py') }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -60,7 +60,7 @@ jobs:
 
       - name: Save refreshed code line counts
         if: steps.refresh.outputs.cache-changed == 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: ${{ runner.temp }}/profile-loc.json
           key: ${{ steps.loc-cache.outputs.cache-primary-key }}
