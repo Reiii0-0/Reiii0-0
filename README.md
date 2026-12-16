@@ -1,8 +1,10 @@
 # Rei
 
-**One record at a time.** I study Informatics Engineering at ITS in Surabaya. I build data pipelines, credit-risk models, and quantitative tools, with a focus on validating inputs and measuring results on held-out data.
+**One record at a time.** I study Informatics Engineering at ITS Surabaya and build data pipelines, credit-risk models, and quantitative tools. I focus on traceable inputs, careful validation, and results tested on held-out data.
 
 [Explore arrete.me](https://arrete.me/) · [Read field notes](https://arrete.me/writing/) · [About me](https://arrete.me/about/)
+
+*I use [CachyOS](https://cachyos.org/) btw. It's Arch-based, so the "I use Arch btw" meme still fits.*
 
 ## Activity archive
 
@@ -73,15 +75,16 @@ Language bytes come from public repositories owned by this account, including fo
 
 </details>
 
-## What I work on
+## Areas of focus
 
-- **Data foundations:** build pipelines that validate records before they become features.
-- **Risk and decision systems:** make credit scores and portfolio tradeoffs easier to inspect.
-- **Applied tools:** connect quantitative methods to clear, testable outputs.
+- **Data pipelines:** validate records before they become model features.
+- **Credit risk:** trace each score back to its inputs.
+- **Quantitative finance:** compare portfolios under concentration and tail-risk constraints.
+- **Operations:** allocate pharmacy stock by expiry date.
 
-## Selected work
+## Selected projects
 
-- **MarketPulseAI.** Validate and deduplicate market data before generating features for a short-horizon price model. [Case study](https://arrete.me/work/marketpulseai/) · [Source](https://github.com/Reiii0-0/MarketPulseAI)
+- **MarketPulseAI.** Validate and deduplicate market data before it feeds a short-horizon price model. [Case study](https://arrete.me/work/marketpulseai/) · [Source](https://github.com/Reiii0-0/MarketPulseAI)
 - **VeritasEquilibrium.** Turn loan records into an interpretable credit score and trace how each input affects it. [Case study](https://arrete.me/work/veritasequilibrium/) · [Source](https://github.com/Reiii0-0/VeritasEquilibrium)
-- **AlphaIDX.** Compare portfolio allocations under concentration limits and tail-risk constraints. [Case study](https://arrete.me/work/alphaidx/) · [Source](https://github.com/Reiii0-0/AlphaIDX)
-- **RaddinaHealthService.** Manage pharmacy stock by allocating the earliest-expiring batch first. [Case study](https://arrete.me/work/raddinahealthservice/) · [Source](https://github.com/Reiii0-0/RaddinaHealthService)
+- **AlphaIDX.** Compare portfolios under concentration caps and tail-risk constraints. [Case study](https://arrete.me/work/alphaidx/) · [Source](https://github.com/Reiii0-0/AlphaIDX)
+- **RaddinaHealthService.** Allocate pharmacy stock by earliest expiry, so older batches leave first. [Case study](https://arrete.me/work/raddinahealthservice/) · [Source](https://github.com/Reiii0-0/RaddinaHealthService)
