@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 790" width="720" height="790" role="img" aria-labelledby="title description">
   <title id="title">Rei's GitHub activity archive</title>
-  <desc id="description">2026 calendar-year commit contributions: 319. Total contributions in the rolling 12-month window: 493, from 2025-12-16 through 2026-12-16. Monthly contribution totals: Dec &#x27;25: 0, Jan: 37, Feb: 7, Mar: 3, Apr: 34, May: 123, Jun: 30, Jul: 6, Aug: 26, Sep: 24, Oct: 99, Nov: 34, Dec &#x27;26: 70. Programming languages by code lines across 10 public, non-fork repositories: Python 46,607 code lines (56.3%), TypeScript 29,167 code lines (35.2%), JavaScript 4,136 code lines (5.0%), SQL 1,602 code lines (1.9%), Shell 1,330 code lines (1.6%).</desc>
+  <desc id="description">2026 calendar-year commit contributions: 319. Total contributions in the rolling 12-month window: 493, from 2025-12-16 through 2026-12-16. Monthly contribution totals: Dec &#x27;25: 0, Jan: 37, Feb: 7, Mar: 3, Apr: 34, May: 123, Jun: 30, Jul: 6, Aug: 26, Sep: 24, Oct: 99, Nov: 34, Dec &#x27;26: 70. Programming languages by code lines across 10 public, non-fork repositories: Python 46,615 code lines (56.3%), TypeScript 29,167 code lines (35.2%), JavaScript 4,136 code lines (5.0%), SQL 1,602 code lines (1.9%), Shell 1,330 code lines (1.6%).</desc>
   <style>
     .heading { font: 34px Georgia, serif; letter-spacing: -.6px; fill: #1d3a63 }
     .period { font: italic 15px Georgia, serif; fill: #3d5c86 }
@@ -151,7 +151,7 @@
       <text x="42" y="499" class="language-name">Python</text>
       <rect x="190" y="519" width="390" height="8" rx="2" class="language-track"/>
       <rect x="190" y="519" width="220" height="8" rx="2" fill="#9b3a2b" class="language-bar" style="animation-delay:1040ms"/>
-      <text x="678" y="499" text-anchor="end" class="language-share">46,607 · 56.3%</text>
+      <text x="678" y="499" text-anchor="end" class="language-share">46,615 · 56.3%</text>
     </g>
     <g class="language-row">
       <text x="42" y="537" class="language-name">TypeScript</text>
