@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 850" width="720" height="850" role="img" aria-labelledby="title description">
   <title id="title">Rei's GitHub activity archive</title>
-  <desc id="description">2026 calendar-year commit contributions: 336. Total contributions in the rolling 12-month window: 519, from 2025-12-17 through 2026-12-17. Monthly contribution totals: Dec &#x27;25: 0, Jan: 37, Feb: 7, Mar: 3, Apr: 34, May: 123, Jun: 30, Jul: 6, Aug: 26, Sep: 24, Oct: 99, Nov: 34, Dec &#x27;26: 96. Programming languages by code lines across 10 public, non-fork repositories: Python 56.3%, TypeScript 35.2%, JavaScript 5.0%, SQL 1.9%, Shell 1.6%.</desc>
+  <desc id="description">2026 calendar-year commit contributions: 340. Total contributions in the rolling 12-month window: 523, from 2025-12-17 through 2026-12-17. Monthly contribution totals: Dec &#x27;25: 0, Jan: 37, Feb: 7, Mar: 3, Apr: 34, May: 123, Jun: 30, Jul: 6, Aug: 26, Sep: 24, Oct: 99, Nov: 34, Dec &#x27;26: 100. Programming languages by code lines across 10 public, non-fork repositories: Python 52.4%, TypeScript 39.5%, JavaScript 4.7%, SQL 1.9%, Shell 1.5%.</desc>
   <style>
     @font-face {
       font-family: 'Plus Jakarta Sans';
@@ -46,11 +46,11 @@
   <text x="42" y="59" class="heading">Activity archive</text>
   <text x="678" y="59" text-anchor="end" class="period">17 Dec 2025 to 17 Dec 2026</text>
   <line x1="42" y1="82" x2="678" y2="82" stroke="#b9ad90"/>
-  <text x="42" y="150" class="count">336</text>
+  <text x="42" y="150" class="count">340</text>
   <text x="42" y="195" class="metric-label">Commit contributions</text>
   <text x="42" y="225" class="metric-detail">2026 calendar year</text>
   <line x1="360" y1="110" x2="360" y2="225" stroke="#d8cfb9"/>
-  <text x="382" y="150" class="count">519</text>
+  <text x="382" y="150" class="count">523</text>
   <text x="382" y="195" class="metric-label">Total contributions</text>
   <text x="382" y="225" class="metric-detail">Rolling 12 months</text>
   <g transform="translate(0 20)">
@@ -128,10 +128,10 @@
       <text x="610" y="334" text-anchor="middle" class="month-count">34</text>
       <text x="610" y="391" text-anchor="middle" class="month-label">Nov</text>
     </g>
-    <g class="month"><title>Dec '26: 96 contributions</title>
+    <g class="month"><title>Dec '26: 100 contributions</title>
       <rect x="649" y="293" width="22" height="68" rx="2" class="track"/>
-      <rect x="649" y="308" width="22" height="53" rx="2" fill="#4a68a0" class="month-bar" style="animation-delay:384ms"/>
-      <text x="660" y="300" text-anchor="middle" class="month-count">96</text>
+      <rect x="649" y="306" width="22" height="55" rx="2" fill="#4a68a0" class="month-bar" style="animation-delay:384ms"/>
+      <text x="660" y="298" text-anchor="middle" class="month-count">100</text>
       <text x="660" y="391" text-anchor="middle" class="month-label">Dec</text>
     </g>
   <line x1="42" y1="361" x2="678" y2="361" stroke="#b9ad90"/>
@@ -143,20 +143,20 @@
     <g class="language-row">
       <text x="42" y="534" class="language-name">Python</text>
       <rect x="42" y="546" width="636" height="8" rx="2" class="language-track"/>
-      <rect x="42" y="546" width="358" height="8" rx="2" fill="#9b3a2b" class="language-bar" style="animation-delay:1040ms"/>
-      <text x="678" y="534" text-anchor="end" class="language-share">56.3%</text>
+      <rect x="42" y="546" width="333" height="8" rx="2" fill="#9b3a2b" class="language-bar" style="animation-delay:1040ms"/>
+      <text x="678" y="534" text-anchor="end" class="language-share">52.4%</text>
     </g>
     <g class="language-row">
       <text x="42" y="586" class="language-name">TypeScript</text>
       <rect x="42" y="598" width="636" height="8" rx="2" class="language-track"/>
-      <rect x="42" y="598" width="224" height="8" rx="2" fill="#4a68a0" class="language-bar" style="animation-delay:1088ms"/>
-      <text x="678" y="586" text-anchor="end" class="language-share">35.2%</text>
+      <rect x="42" y="598" width="251" height="8" rx="2" fill="#4a68a0" class="language-bar" style="animation-delay:1088ms"/>
+      <text x="678" y="586" text-anchor="end" class="language-share">39.5%</text>
     </g>
     <g class="language-row">
       <text x="42" y="638" class="language-name">JavaScript</text>
       <rect x="42" y="650" width="636" height="8" rx="2" class="language-track"/>
-      <rect x="42" y="650" width="32" height="8" rx="2" fill="#4a68a0" class="language-bar" style="animation-delay:1136ms"/>
-      <text x="678" y="638" text-anchor="end" class="language-share">5.0%</text>
+      <rect x="42" y="650" width="30" height="8" rx="2" fill="#4a68a0" class="language-bar" style="animation-delay:1136ms"/>
+      <text x="678" y="638" text-anchor="end" class="language-share">4.7%</text>
     </g>
     <g class="language-row">
       <text x="42" y="690" class="language-name">SQL</text>
@@ -168,7 +168,7 @@
       <text x="42" y="742" class="language-name">Shell</text>
       <rect x="42" y="754" width="636" height="8" rx="2" class="language-track"/>
       <rect x="42" y="754" width="10" height="8" rx="2" fill="#4a68a0" class="language-bar" style="animation-delay:1232ms"/>
-      <text x="678" y="742" text-anchor="end" class="language-share">1.6%</text>
+      <text x="678" y="742" text-anchor="end" class="language-share">1.5%</text>
     </g>
   <line x1="42" y1="773" x2="678" y2="773" stroke="#b9ad90"/>
   <text x="42" y="805" class="footnote">Public repositories, excluding forks.</text>
