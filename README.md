@@ -15,5 +15,5 @@ I test machine learning and quant models. My favorite market signal is a backtes
 <img src="./assets/stack-web.svg" width="480" alt="Web: TypeScript, React" />
 
 <a href="https://github.com/Reiii0-0?tab=repositories">
-  <img src="https://raw.githubusercontent.com/Reiii0-0/Reiii0-0/main/assets/stats-card.svg?v=59b1b582a94e" alt="340 commit contributions in 2026. 523 total contributions in the past 12 months. Monthly contribution chart included. Programming languages by code lines across 10 public, non-fork repositories: Python 52.4%, TypeScript 39.5%, JavaScript 4.7%, SQL 1.9%, Shell 1.5%." width="720" />
+  <img src="https://raw.githubusercontent.com/Reiii0-0/Reiii0-0/main/assets/stats-card.svg?v=3547e24bf76b" alt="340 commit contributions in 2026. 523 total contributions in the past 12 months. Monthly contribution chart included. Programming languages by code lines across 10 public, non-fork repositories: Python 51.0%, TypeScript 41.0%, JavaScript 4.5%, SQL 2.0%, Shell 1.5%." width="720" />
 </a>
