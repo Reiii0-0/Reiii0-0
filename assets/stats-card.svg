@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 850" width="720" height="850" role="img" aria-labelledby="title description">
   <title id="title">Rei's GitHub activity archive</title>
-  <desc id="description">2026 calendar-year commit contributions: 340. Total contributions in the rolling 12-month window: 524, from 2025-12-17 through 2026-12-17. Monthly contribution totals: Dec &#x27;25: 0, Jan: 37, Feb: 7, Mar: 3, Apr: 34, May: 123, Jun: 30, Jul: 6, Aug: 26, Sep: 24, Oct: 99, Nov: 34, Dec &#x27;26: 101. Programming languages by code lines across 10 public, non-fork repositories: Python 50.0%, TypeScript 42.2%, JavaScript 4.4%, SQL 2.0%, Shell 1.4%.</desc>
+  <desc id="description">2026 calendar-year commit contributions: 340. Total contributions in the rolling 12-month window: 524, from 2025-12-17 through 2026-12-17. Monthly contribution totals: Dec &#x27;25: 0, Jan: 37, Feb: 7, Mar: 3, Apr: 34, May: 123, Jun: 30, Jul: 6, Aug: 26, Sep: 24, Oct: 99, Nov: 34, Dec &#x27;26: 101. Programming languages by code lines across 10 public, non-fork repositories: Python 49.6%, TypeScript 41.9%, JavaScript 5.1%, SQL 2.0%, Shell 1.4%.</desc>
   <style>
     @font-face {
       font-family: 'Plus Jakarta Sans';
@@ -143,20 +143,20 @@
     <g class="language-row">
       <text x="42" y="534" class="language-name">Python</text>
       <rect x="42" y="546" width="636" height="8" rx="2" class="language-track"/>
-      <rect x="42" y="546" width="318" height="8" rx="2" fill="#9b3a2b" class="language-bar" style="animation-delay:1040ms"/>
-      <text x="678" y="534" text-anchor="end" class="language-share">50.0%</text>
+      <rect x="42" y="546" width="315" height="8" rx="2" fill="#9b3a2b" class="language-bar" style="animation-delay:1040ms"/>
+      <text x="678" y="534" text-anchor="end" class="language-share">49.6%</text>
     </g>
     <g class="language-row">
       <text x="42" y="586" class="language-name">TypeScript</text>
       <rect x="42" y="598" width="636" height="8" rx="2" class="language-track"/>
-      <rect x="42" y="598" width="268" height="8" rx="2" fill="#4a68a0" class="language-bar" style="animation-delay:1088ms"/>
-      <text x="678" y="586" text-anchor="end" class="language-share">42.2%</text>
+      <rect x="42" y="598" width="266" height="8" rx="2" fill="#4a68a0" class="language-bar" style="animation-delay:1088ms"/>
+      <text x="678" y="586" text-anchor="end" class="language-share">41.9%</text>
     </g>
     <g class="language-row">
       <text x="42" y="638" class="language-name">JavaScript</text>
       <rect x="42" y="650" width="636" height="8" rx="2" class="language-track"/>
-      <rect x="42" y="650" width="28" height="8" rx="2" fill="#4a68a0" class="language-bar" style="animation-delay:1136ms"/>
-      <text x="678" y="638" text-anchor="end" class="language-share">4.4%</text>
+      <rect x="42" y="650" width="32" height="8" rx="2" fill="#4a68a0" class="language-bar" style="animation-delay:1136ms"/>
+      <text x="678" y="638" text-anchor="end" class="language-share">5.1%</text>
     </g>
     <g class="language-row">
       <text x="42" y="690" class="language-name">SQL</text>
